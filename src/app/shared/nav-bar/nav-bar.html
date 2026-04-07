@@ -1,0 +1,43 @@
+<nav class="bg-bg-dark flex justify-between items-center py-2 relative z-20">
+  <!-- Logo -->
+  <div class="px-4 py-1 flex flex-row items-center gap-2">
+    <i class="fa-solid fa-ghost text-white"></i> 
+    <span class="text-white tracking-wider">CASH FLOW TRACKER</span>
+  </div>
+
+  <!-- Burger Icon (mobile only) -->
+  <div class="md:hidden px-4">
+    <button title="toggle" (click)="toggleNavbar()">
+      <i class="fa-solid fa-bars text-white text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Nav + User Info (desktop) -->
+  <div class="hidden md:flex flex-row items-center justify-between gap-8">
+    <ul class="text-white flex flex-row gap-2 md:gap-4">
+      <li><p class="cursor-pointer hover:text-text-muted">Dashboard</p></li>
+      <li><p class="cursor-pointer hover:text-text-muted">Transaction</p></li>
+      <li><p class="cursor-pointer hover:text-text-muted">Category</p></li>
+    </ul>
+    <div class="px-4 py-1 flex items-center gap-2 text-sm">
+      <i class="fa-solid fa-user text-white"></i>
+      <span class="uppercase text-white">adriane ejorcadas</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div 
+  [ngClass]="{
+    'hidden': !isToggle,
+    'block': isToggle,
+    'absolute top-0 left-0 w-full bg-bg-dark text-white px-4 py-6 md:hidden z-10': true
+  }"
+>
+  <ul class="flex flex-col gap-6 text-center">
+    <li></li> 
+    <li><p class="cursor-pointer hover:text-text-muted">Dashboard</p></li> 
+    <li><p class="cursor-pointer hover:text-text-muted">Transaction</p></li>
+    <li><p class="cursor-pointer hover:text-text-muted">Category</p></li>
+  </ul>
+</div>

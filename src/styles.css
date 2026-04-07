@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+html, body { height: 100%; }
+
+@theme {
+  /* Background */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-muted: #F9FAFB;
+  --color-bg-dark: #1F2937;
+
+  /* Text */
+  --color-text-primary: #374151;
+  --color-text-heading: #111827;
+  --color-text-muted: #6B7280;
+
+  /* Accent */
+  --color-accent-primary: #4F46E5;
+  --color-accent-hover: #4338CA;
+  --color-accent-secondary: #10B981;
+
+  /* Border */
+  --color-border-light: #E5E7EB;
+}
