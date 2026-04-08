@@ -9,9 +9,15 @@ import { CommonModule } from '@angular/common';
 })
 export class NavBar {
   
-  isToggle: boolean = false;
+  isNavToggle: boolean = false;
+  isUserNavToggle: boolean = false;
   
   toggleNavbar() {
-    this.isToggle = !this.isToggle;
+    this.isNavToggle = !this.isNavToggle;
+  }
+
+  toggleUserNav(){
+    this.isUserNavToggle = !this.isUserNavToggle;
+    console.log(this.isUserNavToggle);
   }
 }
