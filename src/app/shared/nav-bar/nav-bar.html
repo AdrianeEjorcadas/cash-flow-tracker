@@ -1,61 +1,187 @@
-<nav class="bg-bg-dark flex justify-between items-center py-2 relative z-20">
-  <!-- Logo -->
-  <div class="px-4 py-1 flex flex-row items-center gap-2">
-    <i class="fa-solid fa-ghost text-white"></i> 
-    <span class="text-white tracking-wider">CASH FLOW TRACKER</span>
-  </div>
+<div class="relative z-20">
 
-  <!-- Burger Icon (mobile only) -->
-  <div class="md:hidden px-4">
-    <button title="toggle" (click)="toggleNavbar()">
-      <i class="fa-solid fa-bars text-white text-xl cursor-pointer"></i>
-    </button>
-  </div>
+  <!-- Navbar -->
+  <nav class="bg-bg-dark flex justify-between items-center px-4 py-3">
 
-  <!-- Nav + User Info (desktop) -->
-  <div class="hidden md:flex flex-row items-center justify-between gap-8">
-    <ul class="text-white flex flex-row gap-2 md:gap-4">
-      <li><p class="cursor-pointer hover:text-text-muted">Dashboard</p></li>
-      <li><p class="cursor-pointer hover:text-text-muted">Transaction</p></li>
-      <li><p class="cursor-pointer hover:text-text-muted">Category</p></li>
-    </ul>
-    <div class="px-4 py-1 flex items-center gap-2 text-sm">
-      <i class="fa-solid fa-user text-white"></i>
-      <span class="uppercase text-white">adriane ejorcadas</span>
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-ghost text-white text-sm"></i>
+      <span class="text-white text-sm font-semibold tracking-[0.15em] uppercase">
+        Cash Flow Tracker
+      </span>
     </div>
-  </div>
-</nav>
 
-<!-- Mobile Menu Overlay -->
-<div 
-  [ngClass]="{
-    'hidden': !isToggle,
-    'block': isToggle,
-    'absolute top-0 left-0 w-full bg-bg-dark text-white px-4 pt-6 pb-2 md:hidden z-10': true
-  }"
->
-  <ul class="flex flex-col mt-6 gap-1 text-xs">
-    <li><p class="cursor-pointer  "></p></li>
-    <li class="flex flex-row items-center 
-      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
-      <i class="fa-regular fa-calendar-days font-medium"></i>
-      <p>Dashboard</p>
-    </li> 
-    <li class="flex flex-row items-center 
-      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
-      <i class="fa-solid fa-building-columns font-medium"></i>
-      <p>Transaction</p>
-    </li> 
-    <li class="flex flex-row items-center 
-      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
-      <i class="fa-solid fa-lightbulb font-medium"></i>
-      <p>Category</p>
-    </li> 
-    <li><p class="cursor-pointer border-t border-gray-700"></p></li>
-    <li class="flex flex-row items-center 
-      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
-      <i class="fa-solid fa-arrow-right-from-bracket font-medium"></i>
-      <p>Logout</p>
-    </li>
-  </ul>
+    <!-- Desktop Nav + User -->
+    <div class="hidden md:flex items-center gap-6">
+      <ul class="flex items-center gap-1 text-sm">
+        <li>
+          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+            Transaction
+          </a>
+        </li>
+        <li>
+          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+            Category
+          </a>
+        </li>
+      </ul>
+
+      <!-- Divider -->
+      <div class="h-5 w-px bg-white/20"></div>
+
+      <!-- User Trigger -->
+      <button
+        (click)="toggleUserNav()"
+        class="flex items-center gap-2 text-sm text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-1.5 rounded-md transition-all duration-150
+               focus:outline-none"
+        [class.bg-white/10]="isUserNavToggle"
+        [class.text-white]="isUserNavToggle"
+      >
+        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-user text-white text-xs"></i>
+        </span>
+        <span class="uppercase tracking-wide text-xs font-medium">Adriane Ejorcadas</span>
+        <i
+          class="fa-solid fa-chevron-down text-xs transition-transform duration-200"
+          [class.rotate-180]="isUserNavToggle"
+        ></i>
+      </button>
+    </div>
+
+    <!-- Burger (mobile) -->
+    <button
+      class="md:hidden flex items-center justify-center w-9 h-9 rounded-md
+             hover:bg-white/10 transition-all duration-150 focus:outline-none"
+      (click)="toggleNavbar()"
+      title="Toggle menu"
+    >
+      <i
+        class="fa-solid text-white text-base transition-all duration-200"
+        [class.fa-bars]="!isNavToggle"
+        [class.fa-xmark]="isNavToggle"
+      ></i>
+    </button>
+
+  </nav>
+
+  <!-- Desktop User Dropdown -->
+  <div
+    [ngClass]="{
+      'opacity-100 translate-y-0 pointer-events-auto': isUserNavToggle,
+      'opacity-0 -translate-y-2 pointer-events-none': !isUserNavToggle
+    }"
+    class="hidden md:block absolute top-full right-4 mt-1 w-48 bg-bg-dark
+           border border-white/10 rounded-lg shadow-2xl z-30
+           transition-all duration-150 ease-out overflow-hidden"
+    role="menu"
+    [attr.aria-hidden]="!isUserNavToggle"
+  >
+    <!-- User info header -->
+    <div class="px-4 py-3 border-b border-white/10">
+      <p class="text-white text-xs font-medium uppercase tracking-wider truncate">
+        Adriane Ejorcadas
+      </p>
+      <p class="text-gray-500 text-xs mt-0.5">Personal account</p>
+    </div>
+
+    <ul class="p-1.5 flex flex-col gap-0.5" role="menu">
+      <li
+        class="flex items-center gap-2.5 text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-2 rounded-md cursor-pointer
+               transition-all duration-100 text-xs"
+        role="menuitem"
+        tabindex="0"
+      >
+        <i class="fa-solid fa-user-gear w-3.5 text-center"></i>
+        <span>Account Settings</span>
+      </li>
+      <li
+        class="flex items-center gap-2.5 text-red-400 hover:text-red-300
+               hover:bg-red-500/10 px-3 py-2 rounded-md cursor-pointer
+               transition-all duration-100 text-xs"
+        role="menuitem"
+        tabindex="0"
+      >
+        <i class="fa-solid fa-arrow-right-from-bracket w-3.5 text-center"></i>
+        <span>Log out</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    [ngClass]="{
+      'opacity-100 translate-y-0 pointer-events-auto': isNavToggle,
+      'opacity-0 -translate-y-2 pointer-events-none': !isNavToggle
+    }"
+    class="md:hidden absolute top-full left-0 w-full bg-bg-dark
+           border-t border-white/10 z-30
+           transition-all duration-200 ease-out overflow-hidden"
+  >
+    <!-- Mobile User Info -->
+    <div class="px-4 py-3 flex items-center gap-3 border-b border-white/10">
+      <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-user text-white text-xs"></i>
+      </span>
+      <div>
+        <p class="text-white text-xs font-medium uppercase tracking-wide">Adriane Ejorcadas</p>
+        <p class="text-gray-500 text-xs">Personal account</p>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Links -->
+    <ul class="p-2 flex flex-col gap-0.5">
+      <li
+        class="flex items-center gap-3 text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
+               transition-all duration-100 text-sm"
+      >
+        <i class="fa-regular fa-calendar-days w-4 text-center text-gray-500"></i>
+        <span>Dashboard</span>
+      </li>
+      <li
+        class="flex items-center gap-3 text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
+               transition-all duration-100 text-sm"
+      >
+        <i class="fa-solid fa-building-columns w-4 text-center text-gray-500"></i>
+        <span>Transaction</span>
+      </li>
+      <li
+        class="flex items-center gap-3 text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
+               transition-all duration-100 text-sm"
+      >
+        <i class="fa-solid fa-lightbulb w-4 text-center text-gray-500"></i>
+        <span>Category</span>
+      </li>
+
+      <!-- Divider -->
+      <li class="my-1 mx-3 border-t border-white/10"></li>
+
+      <li
+        class="flex items-center gap-3 text-gray-300 hover:text-white
+               hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
+               transition-all duration-100 text-sm"
+      >
+        <i class="fa-solid fa-user-gear w-4 text-center text-gray-500"></i>
+        <span>Account Settings</span>
+      </li>
+      <li
+        class="flex items-center gap-3 text-red-400 hover:text-red-300
+               hover:bg-red-500/10 px-3 py-2.5 rounded-md cursor-pointer
+               transition-all duration-100 text-sm"
+      >
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i>
+        <span>Log out</span>
+      </li>
+    </ul>
+  </div>
+
 </div>
