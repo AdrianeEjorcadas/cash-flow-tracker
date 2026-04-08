@@ -8,7 +8,7 @@
   <!-- Burger Icon (mobile only) -->
   <div class="md:hidden px-4">
     <button title="toggle" (click)="toggleNavbar()">
-      <i class="fa-solid fa-bars text-white text-xl"></i>
+      <i class="fa-solid fa-bars text-white text-xl cursor-pointer"></i>
     </button>
   </div>
 
@@ -31,13 +31,31 @@
   [ngClass]="{
     'hidden': !isToggle,
     'block': isToggle,
-    'absolute top-0 left-0 w-full bg-bg-dark text-white px-4 py-6 md:hidden z-10': true
+    'absolute top-0 left-0 w-full bg-bg-dark text-white px-4 pt-6 pb-2 md:hidden z-10': true
   }"
 >
-  <ul class="flex flex-col gap-6 text-center">
-    <li></li> 
-    <li><p class="cursor-pointer hover:text-text-muted">Dashboard</p></li> 
-    <li><p class="cursor-pointer hover:text-text-muted">Transaction</p></li>
-    <li><p class="cursor-pointer hover:text-text-muted">Category</p></li>
+  <ul class="flex flex-col mt-6 gap-1 text-xs">
+    <li><p class="cursor-pointer  "></p></li>
+    <li class="flex flex-row items-center 
+      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
+      <i class="fa-regular fa-calendar-days font-medium"></i>
+      <p>Dashboard</p>
+    </li> 
+    <li class="flex flex-row items-center 
+      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
+      <i class="fa-solid fa-building-columns font-medium"></i>
+      <p>Transaction</p>
+    </li> 
+    <li class="flex flex-row items-center 
+      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
+      <i class="fa-solid fa-lightbulb font-medium"></i>
+      <p>Category</p>
+    </li> 
+    <li><p class="cursor-pointer border-t border-gray-700"></p></li>
+    <li class="flex flex-row items-center 
+      cursor-pointer hover:bg-gray-700 p-1 rounded-md gap-2">
+      <i class="fa-solid fa-arrow-right-from-bracket font-medium"></i>
+      <p>Logout</p>
+    </li>
   </ul>
 </div>
