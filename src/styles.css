@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @import '@fortawesome/fontawesome-free/css/all.min.css';
+@import 'ngx-toastr/toastr';
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -12,6 +13,9 @@ html, body { height: 100%; }
   --color-bg-primary: #FFFFFF;
   --color-bg-muted: #F9FAFB;
   --color-bg-dark: #1F2937;
+
+  --color-bg-content: #0D1117;
+  --color-bg-button: #22272D;
 
   /* Text */
   --color-text-primary: #374151;

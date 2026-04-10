@@ -1,0 +1,5 @@
+export interface GetCategoryPayload{
+    categoryId: number,
+    categoryName: string,
+    categoryType: string
+}
