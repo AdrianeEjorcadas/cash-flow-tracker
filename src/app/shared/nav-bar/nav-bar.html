@@ -15,17 +15,29 @@
     <div class="hidden md:flex items-center gap-6">
       <ul class="flex items-center gap-1 text-sm">
         <li>
-          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+          <a 
+            class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150"
+            [routerLink]="['dashboard']"
+            [routerLinkActive]="['text-white']" 
+            [routerLinkActiveOptions]="{exact: true}">
             Dashboard
           </a>
         </li>
         <li>
-          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+          <a 
+            class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150"
+            [routerLink]="['transactions']"
+            [routerLinkActive]="['text-white']" 
+            [routerLinkActiveOptions]="{exact: true}">
             Transaction
           </a>
         </li>
         <li>
-          <a class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150">
+          <a 
+            class="text-gray-400 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-md cursor-pointer transition-all duration-150"
+            [routerLink]="['categories']"
+            [routerLinkActive]="['text-white']" 
+            [routerLinkActiveOptions]="{exact: true}" >
             Category
           </a>
         </li>
@@ -122,7 +134,7 @@
     }"
     class="md:hidden absolute top-full left-0 w-full bg-bg-dark
            border-t border-white/10 z-30
-           transition-all duration-200 ease-out overflow-hidden"
+           transition-all duration-200 ease-out overflow-hidden rounded-b-md"
   >
     <!-- Mobile User Info -->
     <div class="px-4 py-3 flex items-center gap-3 border-b border-white/10">
@@ -183,5 +195,4 @@
       </li>
     </ul>
   </div>
-
 </div>

@@ -1,1 +1,86 @@
-<p>category works!</p>
+<!-- category view container -->
+<div class="bg-bg-dark 
+         rounded-md flex flex-col gap-2 px-3 py-4 my-10 mx-4 md:mx-auto max-w-5xl">
+    <!-- FILTERS -->
+     <div class="flex flex-row justify-between">
+        <!-- SEARCH -->
+        <div 
+            class="px-1 flex flex-row items-center rounded-md 
+            bg-white/10 text-sm text-white border border-white/10">
+            <i class="fa-solid fa-magnifying-glass text-xs text-gray-400"></i>
+            <input [(ngModel)]="searchParams.searchTerm" type="text" title="search" class="px-2 py-1 focus:outline-none tracking-wide" placeholder="search category...">
+        </div>
+        <!-- ACTION BUTTON -->
+         <button 
+            type="button" title="Add Category"
+            class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+            bg-white/10 text-sm text-white border border-white/10
+            cursor-pointer hover:bg-white/20 transition-all duration-150">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span  class="text-sm tracking-wide">Add</span>
+         </button>
+     </div>
+
+     <!-- Divider -->
+      <!-- <div class="h-px w-full bg-white/10"></div> -->
+
+      <!-- TABLE -->
+       <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead>
+                    <tr class="border-y border-white/10 table-row">
+                        <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">item no</th>
+                        <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">Category Name</th>
+                        <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">Category Type</th>
+                        <th class="table-header-cell"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!isLoading()) {
+                        <tr>
+                            <td colspan="3" class="text-sm text-gray-500 py-2 text-center">
+                                <span class="inline-block align-middle animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-gray-500"></span>
+                                <span class="inline-block align-middle ml-2">Loading categories...</span>
+                            </td>
+                        </tr>
+                    } @else if(category.length > 0) {
+                        
+                        @for (item of category; track $index) {
+                            <tr class="table-row hover:bg-white/10 cursor-pointer transition-all duration-150">
+                                <td class="table-cell text-white/20 font-normal tracking-wide text-sm py-2 text-center">
+                                    {{ $index + 1 + ((paginator.pageIndex || 0) * (paginator.pageSize || 0)) }}
+                                </td>
+                                <td class="table-cell text-white/70 font-normal tracking-wide text-sm py-2 text-center">{{item.categoryName}}</td>
+                                <td class="table-cell font-normal tracking-wide text-sm py-2 text-center" 
+                                    [ngClass]="{
+                                        'text-red-300': item.categoryType.toLowerCase() == 'expense',
+                                        'text-green-300': item.categoryType.toLowerCase() == 'income'
+                                    }">
+                                    {{item.categoryType}}
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                    } @else {
+                        <tr>
+                            <td colspan="3" class="text-sm text-gray-500 py-2 text-center">
+                                <span>No categories found</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (category.length > 0) {
+                <div class="mt-5 mb-0">
+                        <mat-paginator
+                            [length]="paginatorMetadata?.totalCount ?? 0"
+                            [pageSize]="paginatorMetadata?.pageSize ?? 10"
+                            [pageIndex]="(paginatorMetadata?.currentPage ?? 1) - 1"
+                            (page)="onPageChange($event)"
+                            class="text-white/70! text-xs!"
+                            >
+                        </mat-paginator>
+                </div>
+            }
+       </div>
+</div>
