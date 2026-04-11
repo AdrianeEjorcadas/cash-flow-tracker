@@ -5,6 +5,8 @@ import { catchError, Observable, throwError } from 'rxjs';
 import { ReturnResponsePayload } from '../../shared/models/return-response-payload';
 import { CategoryPagedPayload} from '../../shared/models/categories/get-category-paged-payload';
 import { CategoriesParameters } from '../../shared/models/search-parameters';
+import { GetCategoryPayload } from '../../shared/models/categories/get-category-payload';
+import { AddCategoryDto } from '../../shared/models/categories/add-category-payload';
 
 @Injectable({
   providedIn: 'root',
@@ -29,5 +31,11 @@ export class CategoryService {
     );
   }
 
+  postCategory(category: AddCategoryDto) : Observable<ReturnResponsePayload<object>>{
+    return this.http.post<ReturnResponsePayload<object>>(`${this.url}/category`, category)
+    .pipe(
+      catchError(err => throwError(()=> err))
+    );
+  }
 
 }
