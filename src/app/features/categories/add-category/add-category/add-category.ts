@@ -26,7 +26,7 @@ export class AddCategory implements OnInit {
   formBuilder = inject(FormBuilder);
   formSubmitted = false;
 
-  _items = [
+  _categoryItems = [
     {label: 'Expense', value: 'Expense'},
     {label: 'Income', value: 'Income'},
     {label: 'Savings', value: 'Savings'}

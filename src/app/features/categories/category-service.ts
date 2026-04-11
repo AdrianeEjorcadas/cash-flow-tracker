@@ -38,4 +38,11 @@ export class CategoryService {
     );
   }
 
+  deleteCategory(categoryId: number) : Observable<ReturnResponsePayload<object>>{
+    return this.http.delete<ReturnResponsePayload<object>>(`${this.url}/category?categoryId=${categoryId}`)
+    .pipe(
+      catchError(err => throwError(()=> err))
+    );
+  }
+
 }

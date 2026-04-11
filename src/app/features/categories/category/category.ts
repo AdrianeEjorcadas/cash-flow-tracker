@@ -5,7 +5,7 @@ import { GetCategoryPayload } from '../../../shared/models/categories/get-catego
 import { Metadata } from '../../../shared/models/metadata';
 import {FormsModule} from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
-import { finalize } from 'rxjs';
+import { every, finalize } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import {MatPaginatorModule, MatPaginator, PageEvent} from '@angular/material/paginator';
 import { ViewChild } from '@angular/core';
@@ -15,13 +15,15 @@ import { PrimeIcons } from 'primeng/api';
 import { PaginatorModule } from 'primeng/paginator';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { AddCategory } from '../add-category/add-category/add-category';
-import { MessageService } from 'primeng/api';
+import { MessageService, MenuItem, ConfirmationService  } from 'primeng/api';
+import { MenuModule } from 'primeng/menu';
+import { AddCategoryDto } from '../../../shared/models/categories/add-category-payload';
 
 @Component({
   selector: 'app-category',
-  imports: [FormsModule, CommonModule, MatPaginatorModule, ButtonModule, PaginatorModule,ButtonModule ],
+  imports: [FormsModule, CommonModule, MatPaginatorModule, ButtonModule, PaginatorModule, ButtonModule, MenuModule, ],
   templateUrl: './category.html',
-  providers: [DialogService],
+  providers: [DialogService,  ],
   styleUrl: './category.css',
 })
 export class Category implements OnInit{
@@ -30,13 +32,14 @@ export class Category implements OnInit{
   private toastrService = inject(ToastrService);
   private dialogService = inject(DialogService);
   private messageService = inject(MessageService);
+  private confirmationService = inject(ConfirmationService);
 
-
-   ref: DynamicDialogRef<any> | null = null;
-
+  ref: DynamicDialogRef<any> | null = null;
 
   // category items
   category : GetCategoryPayload[] = [];
+  //menu items
+  menuItems : MenuItem[] | undefined;
 
   // table variables
   isLoading = signal(true);
@@ -59,6 +62,22 @@ export class Category implements OnInit{
     this.getCategories$();
   }
 
+  getMenuItems(category: GetCategoryPayload){
+    return [
+      { 
+        label: 'Edit', 
+        icon: 'pi pi-fw pi-pencil', 
+        styleClass: 'text-blue-500',
+        command: () => this.editCategory(category)
+      },
+      {
+        label: 'Delete', 
+        icon: 'pi pi-fw pi-trash', 
+        styleClass: 'text-red-500',
+        command: () => this.deleteCategory(category)
+      }
+    ]
+  }
 
   // onPageChange(event: PageEvent) {
   //   this.searchParams.pageNumber = event.pageIndex + 1;
@@ -80,7 +99,7 @@ export class Category implements OnInit{
       finalize( () => 
         setTimeout(() => {
           this.isLoading.set(true);
-        }, 200) )
+        }, 0) )
     )
     .subscribe({
       next: (res) => {
@@ -113,6 +132,48 @@ export class Category implements OnInit{
           this.getCategories$();
         } 
       });
+  }
+
+  editCategory(category: GetCategoryPayload){
+    this.messageService.add(
+      {
+        severity:'success', 
+        summary: 'Service Message', 
+        detail: `Update ${category.categoryName}`
+      });
+  }
+
+  deleteCategory(category: GetCategoryPayload){
+    this.confirmationService.confirm({
+      message: `Are you sure you want to delete ${category.categoryName}?`,
+      header: 'Confirm Delete',
+      icon: 'pi pi-exclamation-triangle',
+      accept: () => {
+        this.categoryService.deleteCategory(category.categoryId).subscribe({
+          next: (res) => {
+            if (res.statusCode == 200){
+              this.getCategories$();
+              this.messageService.add(
+                {
+                  severity: 'success',
+                  summary: 'Deleted',
+                  detail: `${category.categoryName} removed`
+                }
+              );
+            } else{
+              this.messageService.add(
+                {
+                  severity: 'error',
+                  summary: 'Operation Error',
+                  detail: `${res.message}`
+                }
+              );
+            }
+          }
+        });
+      }
+      
+    });
   }
 
 }
