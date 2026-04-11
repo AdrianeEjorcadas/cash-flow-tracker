@@ -1,0 +1,53 @@
+
+<div class="card flex flex-col gap-2 mt-1">
+    <form type="submit" (ngSubmit)="onSubmit()" [formGroup]="categoryFormGroup" class="grid grid-rows-2 gap-2">
+        <!-- CATEGORY NAME -->
+        <div class="flex flex-col gap-2 items-end justify-center-safe w-full">
+            <div class="flex flex-row gap-2 items-end justify-center-safe w-full">
+                <label for="categoryName" class="tracking-wide w-32">Category Name: </label>
+                <input 
+                    class="text-xs text-white border px-2 py-1 border-white/10 tracking-wide rounded-sm focus:bg-white/10"
+                    pInputText id="categoryName" name="categoryName" formControlName="categoryName" aria-describedby="username-help" />
+            </div>
+            <div class="w-full px-8 flex justify-end">
+                @if (isInvalid('categoryName')) {
+                        <p-message severity="error" size="small" variant="simple">Category name is required.</p-message>
+                    }
+            </div>
+        </div>
+        <!-- CATEGORY TYPE -->
+         <div>
+            <div class="flex flex-row gap-2 items-end justify-center-safe w-full">
+                <label for="username" class="tracking-wide w-32">Category Type:</label>
+                <!-- <input 
+                    class="text-xs text-white border px-2 py-1 border-white/10 tracking-wide rounded-sm focus:bg-white/10"
+                    pInputText id="username" aria-describedby="username-help" /> -->
+                    <p-select 
+                        class="text-xs text-white border p-0 w-38 border-white/10 tracking-wide rounded-sm focus:bg-white/10"
+                        [options]="_items" formControlName="categoryType" optionLabel="label" optionValue="value" size="small" appendTo="body"> 
+                    </p-select>
+            </div>
+            <div class="w-full px-8 flex justify-end">
+                @if (isInvalid('categoryName')) {
+                        <p-message severity="error" size="small" variant="simple">Category name is required.</p-message>
+                    }
+            </div>
+         </div>
+        <!-- SUBMIT BUTTON -->
+        <div class="flex items-center justify-center w-full gap-2 mt-2">
+            <button type="button"
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-red-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-red-500/20 transition-all duration-150"
+                (click)="close()">
+                Cancel
+            </button>
+            <button type="submit"
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-green-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-green-500/20 transition-all duration-150">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>

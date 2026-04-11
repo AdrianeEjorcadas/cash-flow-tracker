@@ -12,6 +12,7 @@ export class NavBar {
   
   isNavToggle: boolean = false;
   isUserNavToggle: boolean = false;
+  isMobileButtonToggle: boolean = false;
   
   toggleNavbar() {
     this.isNavToggle = !this.isNavToggle;
@@ -20,5 +21,9 @@ export class NavBar {
   toggleUserNav(){
     this.isUserNavToggle = !this.isUserNavToggle;
     console.log(this.isUserNavToggle);
+  }
+
+  toggleMobileButton(){
+    this.isMobileButtonToggle = !this.isMobileButtonToggle;
   }
 }

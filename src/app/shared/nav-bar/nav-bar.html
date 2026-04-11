@@ -130,7 +130,7 @@
   <div
     [ngClass]="{
       'opacity-100 translate-y-0 pointer-events-auto': isNavToggle,
-      'opacity-0 -translate-y-2 pointer-events-none': !isNavToggle
+      'opacity-0 -translate-y-2 pointer-events-none': !isNavToggle,
     }"
     class="md:hidden absolute top-full left-0 w-full bg-bg-dark
            border-t border-white/10 z-30
@@ -153,6 +153,10 @@
         class="flex items-center gap-3 text-gray-300 hover:text-white
                hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
+                [routerLink]="['dashboard']"
+                [routerLinkActive]="['text-white']" 
+                [routerLinkActiveOptions]="{exact: true}"
+                (click)="toggleNavbar()"
       >
         <i class="fa-regular fa-calendar-days w-4 text-center text-gray-500"></i>
         <span>Dashboard</span>
@@ -161,6 +165,10 @@
         class="flex items-center gap-3 text-gray-300 hover:text-white
                hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
+                [routerLink]="['transactions']"
+                [routerLinkActive]="['text-white']" 
+                [routerLinkActiveOptions]="{exact: true}"
+                (click)="toggleNavbar()"
       >
         <i class="fa-solid fa-building-columns w-4 text-center text-gray-500"></i>
         <span>Transaction</span>
@@ -169,6 +177,10 @@
         class="flex items-center gap-3 text-gray-300 hover:text-white
                hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
+                [routerLink]="['categories']"
+                [routerLinkActive]="['text-white']" 
+                [routerLinkActiveOptions]="{exact: true}"
+                (click)="toggleNavbar()"
       >
         <i class="fa-solid fa-lightbulb w-4 text-center text-gray-500"></i>
         <span>Category</span>
@@ -181,6 +193,7 @@
         class="flex items-center gap-3 text-gray-300 hover:text-white
                hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
+              (click)="toggleNavbar()"
       >
         <i class="fa-solid fa-user-gear w-4 text-center text-gray-500"></i>
         <span>Account Settings</span>
@@ -189,6 +202,7 @@
         class="flex items-center gap-3 text-red-400 hover:text-red-300
                hover:bg-red-500/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
+              (click)="toggleNavbar()"
       >
         <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i>
         <span>Log out</span>

@@ -1,3 +1,4 @@
+
 <!-- category view container -->
 <div class="bg-bg-dark 
          rounded-md flex flex-col gap-2 px-3 py-4 my-10 mx-4 md:mx-auto max-w-5xl">
@@ -14,10 +15,11 @@
          <button 
             type="button" title="Add Category"
             class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
-            bg-white/10 text-sm text-white border border-white/10
-            cursor-pointer hover:bg-white/20 transition-all duration-150">
+            bg-green-500/10 text-sm text-white border border-white/10
+            cursor-pointer hover:bg-green-500/20 transition-all duration-150"
+            (click)="openDialog()">
             <i class="fa-solid fa-plus text-xs"></i>
-            <span  class="text-sm tracking-wide">Add</span>
+            <span  class="text-sm tracking-wide">New</span>
          </button>
      </div>
 
@@ -38,7 +40,7 @@
                 <tbody>
                     @if (!isLoading()) {
                         <tr>
-                            <td colspan="3" class="text-sm text-gray-500 py-2 text-center">
+                            <td colspan="4" class="text-sm text-gray-500 py-2 text-center">
                                 <span class="inline-block align-middle animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-gray-500"></span>
                                 <span class="inline-block align-middle ml-2">Loading categories...</span>
                             </td>
@@ -48,13 +50,14 @@
                         @for (item of category; track $index) {
                             <tr class="table-row hover:bg-white/10 cursor-pointer transition-all duration-150">
                                 <td class="table-cell text-white/20 font-normal tracking-wide text-sm py-2 text-center">
-                                    {{ $index + 1 + ((paginator.pageIndex || 0) * (paginator.pageSize || 0)) }}
+                                    {{ ((paginatorMetadata?.currentPage ?? 1) - 1) * (paginatorMetadata?.pageSize ?? 10) + $index + 1 }}
                                 </td>
                                 <td class="table-cell text-white/70 font-normal tracking-wide text-sm py-2 text-center">{{item.categoryName}}</td>
                                 <td class="table-cell font-normal tracking-wide text-sm py-2 text-center" 
                                     [ngClass]="{
                                         'text-red-300': item.categoryType.toLowerCase() == 'expense',
-                                        'text-green-300': item.categoryType.toLowerCase() == 'income'
+                                        'text-green-300': item.categoryType.toLowerCase() == 'income',
+                                        'text-orange-300': item.categoryType.toLowerCase() == 'savings'
                                     }">
                                     {{item.categoryType}}
                                 </td>
@@ -63,7 +66,7 @@
                         }
                     } @else {
                         <tr>
-                            <td colspan="3" class="text-sm text-gray-500 py-2 text-center">
+                            <td colspan="4" class="text-sm text-gray-500 py-2 text-center">
                                 <span>No categories found</span>
                             </td>
                         </tr>
@@ -72,14 +75,21 @@
             </table>
             @if (category.length > 0) {
                 <div class="mt-5 mb-0">
-                        <mat-paginator
+                        <!-- <mat-paginator
                             [length]="paginatorMetadata?.totalCount ?? 0"
                             [pageSize]="paginatorMetadata?.pageSize ?? 10"
                             [pageIndex]="(paginatorMetadata?.currentPage ?? 1) - 1"
                             (page)="onPageChange($event)"
-                            class="text-white/70! text-xs!"
+                            class="text-white/70! text-xs! bg-bg-dark!"
                             >
-                        </mat-paginator>
+                        </mat-paginator> -->
+                <p-paginator
+                    [first]="((paginatorMetadata?.currentPage ?? 1) - 1) * (paginatorMetadata?.pageSize ?? 10)"
+                    [rows]="paginatorMetadata?.pageSize ?? 10"
+                    [totalRecords]="paginatorMetadata?.totalCount ?? 0"
+                    (onPageChange)="onPageChange($event)"
+                    class="bg-bg-dark text-white/70 text-xs rounded-lg"
+                    />
                 </div>
             }
        </div>
