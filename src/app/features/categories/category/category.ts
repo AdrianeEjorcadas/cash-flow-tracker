@@ -19,6 +19,7 @@ import { MessageService, MenuItem, ConfirmationService  } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AddCategoryDto } from '../../../shared/models/categories/add-category-payload';
 import { DeleteCategoryDTO } from '../../../shared/models/categories/delete-category-dto';
+import { UpdateCategory } from '../update-category/update-category';
 
 @Component({
   selector: 'app-category',
@@ -110,12 +111,30 @@ export class Category implements OnInit{
         if (res.statusCode == 200){
           this.category = res.data.categories;
           this.paginatorMetadata = res.data.metadata;
-          
           // console.log(JSON.stringify(this.category))
+        } else if (res.statusCode == 404){
+          this.messageService.add({
+            severity: 'info',
+            summary: 'No Category Found',
+            detail: res.message,
+            life: 3000
+          })
+        } else {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: res.message,
+            life: 3000
+          });
         }
       },
       error: (err) => {
-        this.toastrService.error(err.message);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Error fetching data. Please contact support.',
+            life: 3000
+          });
       }
     });
   }
@@ -144,12 +163,20 @@ export class Category implements OnInit{
   }
 
   editCategory(category: GetCategoryPayload){
-    this.messageService.add(
-      {
-        severity:'success', 
-        summary: 'Service Message', 
-        detail: `Update ${category.categoryName}`
-      });
+    this.ref = this.dialogService.open(UpdateCategory,{
+      header: 'Update Category',
+      width: '400px',
+      height: '270px',
+      modal: true,
+      closable: true,
+      data: category
+    });
+    
+    this.ref?.onClose.subscribe((isSuccess: boolean) => {
+      if(isSuccess){ 
+        this.getCategories$();
+      } 
+    });
   }
 
   deleteCategory(category: GetCategoryPayload){

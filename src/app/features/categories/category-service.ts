@@ -8,6 +8,7 @@ import { CategoriesParameters } from '../../shared/models/search-parameters';
 import { GetCategoryPayload } from '../../shared/models/categories/get-category-payload';
 import { AddCategoryDto } from '../../shared/models/categories/add-category-payload';
 import { DeleteCategoryDTO } from '../../shared/models/categories/delete-category-dto';
+import { UpdateCategoryPayload } from '../../shared/models/categories/update-category-payload';
 
 @Injectable({
   providedIn: 'root',
@@ -40,7 +41,6 @@ export class CategoryService {
   }
 
   deleteCategory(dto: DeleteCategoryDTO) : Observable<ReturnResponsePayload<object>>{
-
     let params = new HttpParams();
     
  // Convert object to params [key-value pair]
@@ -56,5 +56,13 @@ export class CategoryService {
       catchError(err => throwError(()=> err))
     );
   }
+
+  updateCategory(dto: UpdateCategoryPayload): Observable<ReturnResponsePayload<object>>{
+    return this.http.patch<ReturnResponsePayload<object>>(`${this.url}/category`, dto)
+    .pipe(
+      catchError(err => throwError(()=> err))
+    );
+  }
+  
 
 }

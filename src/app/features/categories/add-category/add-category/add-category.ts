@@ -10,6 +10,7 @@ import { SelectModule } from 'primeng/select';
 import { CategoryService } from '../../category-service';
 import { GetCategoryPayload } from '../../../../shared/models/categories/get-category-payload';
 import { AddCategoryDto } from '../../../../shared/models/categories/add-category-payload';
+import { CATEGORY_ITEMS } from '../../../../shared/constants/category.constant';
 
 @Component({
   selector: 'app-add-category',
@@ -26,12 +27,7 @@ export class AddCategory implements OnInit {
   formBuilder = inject(FormBuilder);
   formSubmitted = false;
 
-  _categoryItems = [
-    {label: 'Expense', value: 'Expense'},
-    {label: 'Income', value: 'Income'},
-    {label: 'Savings', value: 'Savings'},
-    {label: 'Investment', value: 'Investment'}
-  ];
+  _categoryItems = CATEGORY_ITEMS;
 
   filteredCategories: any[] = [];
 
