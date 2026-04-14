@@ -11,15 +11,26 @@
             <input [(ngModel)]="searchParams.searchTerm" type="text" title="search" class="px-2 py-1 focus:outline-none tracking-wide" placeholder="search category...">
         </div>
         <!-- ACTION BUTTON -->
-         <button 
-            type="button" title="Add Category"
-            class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
-            bg-green-500/10 text-sm text-white border border-white/10
-            cursor-pointer hover:bg-green-500/20 transition-all duration-150"
-            (click)="openDialog()">
-            <i class="fa-solid fa-plus text-xs"></i>
-            <span  class="text-sm tracking-wide">New</span>
-         </button>
+         <div class="flex flex-row gap-2">
+            <button 
+                type="button" title="Add Category"
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-green-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-green-500/20 transition-all duration-150"
+                (click)="openDialog()">
+                <i class="fa-solid fa-plus text-xs"></i>
+                <!-- <span  class="text-sm tracking-wide">New</span> -->
+            </button>
+            <button 
+                type="button" title="Refresh"
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-blue-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-blue-500/20 transition-all duration-150"
+                (click)="getCategories$()">
+                <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
+                <!-- <span  class="text-sm tracking-wide">Refresh</span> -->
+            </button>
+         </div>
      </div>
 
      <!-- Divider -->
@@ -56,7 +67,9 @@
                                     [ngClass]="{
                                         'text-red-300': item.categoryType.toLowerCase() == 'expense',
                                         'text-green-300': item.categoryType.toLowerCase() == 'income',
-                                        'text-blue-300': item.categoryType.toLowerCase() == 'savings'
+                                        'text-blue-300': item.categoryType.toLowerCase() == 'savings',
+                                        'text-fuchsia-300': item.categoryType.toLowerCase() == 'investment',
+                                        'text-gray-300': item.categoryType.toLowerCase() == 'other'
                                     }">
                                     {{item.categoryType}}
                                 </td>

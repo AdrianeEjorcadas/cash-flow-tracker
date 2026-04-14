@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import {InputTextModule} from 'primeng/inputtext';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
@@ -29,25 +29,29 @@ export class AddCategory implements OnInit {
   _categoryItems = [
     {label: 'Expense', value: 'Expense'},
     {label: 'Income', value: 'Income'},
-    {label: 'Savings', value: 'Savings'}
+    {label: 'Savings', value: 'Savings'},
+    {label: 'Investment', value: 'Investment'}
   ];
 
   filteredCategories: any[] = [];
 
 
-  constructor(public ref: DynamicDialogRef) {}
+  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {}
+
   close() {
     this.ref.close();
   }
 
   ngOnInit(): void {
     this.initializeForm();
+    console.log(this.config.data);
   }
 
   initializeForm(){
     this.categoryFormGroup = this.formBuilder.group({
       categoryName: ['', [Validators.required]],
-      categoryType: ['', [Validators.required]]
+      categoryType: ['', [Validators.required]],
+      userId: [this.config.data.userId, [Validators.required]]
     })
   }
 
@@ -57,7 +61,8 @@ export class AddCategory implements OnInit {
     if (this.categoryFormGroup.valid) {
       const dto: AddCategoryDto = {
         categoryName: this.categoryFormGroup.value.categoryName,
-        categoryType: this.categoryFormGroup.value.categoryType
+        categoryType: this.categoryFormGroup.value.categoryType,
+        userId: this.categoryFormGroup.value.userId,
       };
 
       this.categoryService.postCategory(dto).subscribe({

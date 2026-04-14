@@ -18,6 +18,7 @@ import { AddCategory } from '../add-category/add-category/add-category';
 import { MessageService, MenuItem, ConfirmationService  } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AddCategoryDto } from '../../../shared/models/categories/add-category-payload';
+import { DeleteCategoryDTO } from '../../../shared/models/categories/delete-category-dto';
 
 @Component({
   selector: 'app-category',
@@ -41,6 +42,8 @@ export class Category implements OnInit{
   //menu items
   menuItems : MenuItem[] | undefined;
 
+  userId: string = '2c56b562-6014-4374-b85b-7bf36316a22c'; // need to change when auth service has been created
+
   // table variables
   isLoading = signal(true);
 
@@ -53,7 +56,8 @@ export class Category implements OnInit{
     pageSize: 10,
     searchTerm: '',
     isArchived: false,
-    isDeleted: false
+    isDeleted: false,
+    userId: this.userId,
   };
 
    @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -106,6 +110,8 @@ export class Category implements OnInit{
         if (res.statusCode == 200){
           this.category = res.data.categories;
           this.paginatorMetadata = res.data.metadata;
+          
+          // console.log(JSON.stringify(this.category))
         }
       },
       error: (err) => {
@@ -125,9 +131,12 @@ export class Category implements OnInit{
       width: '400px',
       height: '270px',
       modal: true,
+      data: {
+        userId: '2c56b562-6014-4374-b85b-7bf36316a22c'
+      }
       });
 
-      this.ref?.onClose.subscribe((isSuccess: boolean)=> {
+      this.ref?.onClose.subscribe((isSuccess: boolean) => {
         if(isSuccess){ 
           this.getCategories$();
         } 
@@ -149,7 +158,11 @@ export class Category implements OnInit{
       header: 'Confirm Delete',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
-        this.categoryService.deleteCategory(category.categoryId).subscribe({
+        var dto : DeleteCategoryDTO = {
+          categoryId: category.categoryId,
+          userId: category.userId
+        };
+        this.categoryService.deleteCategory(dto).subscribe({
           next: (res) => {
             if (res.statusCode == 200){
               this.getCategories$();

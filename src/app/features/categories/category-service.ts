@@ -7,6 +7,7 @@ import { CategoryPagedPayload} from '../../shared/models/categories/get-category
 import { CategoriesParameters } from '../../shared/models/search-parameters';
 import { GetCategoryPayload } from '../../shared/models/categories/get-category-payload';
 import { AddCategoryDto } from '../../shared/models/categories/add-category-payload';
+import { DeleteCategoryDTO } from '../../shared/models/categories/delete-category-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -38,8 +39,19 @@ export class CategoryService {
     );
   }
 
-  deleteCategory(categoryId: number) : Observable<ReturnResponsePayload<object>>{
-    return this.http.delete<ReturnResponsePayload<object>>(`${this.url}/category?categoryId=${categoryId}`)
+  deleteCategory(dto: DeleteCategoryDTO) : Observable<ReturnResponsePayload<object>>{
+
+    let params = new HttpParams();
+    
+ // Convert object to params [key-value pair]
+    Object.entries(dto).forEach(([key, value]) => {
+      if (value !== null && value !== undefined) {
+        params = params.set(key, String(value)); //  ✅ensure string
+      }
+    });
+
+
+    return this.http.delete<ReturnResponsePayload<object>>(`${this.url}/category?${params}`)
     .pipe(
       catchError(err => throwError(()=> err))
     );
