@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import {InputTextModule} from 'primeng/inputtext';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
@@ -10,6 +10,7 @@ import { SelectModule } from 'primeng/select';
 import { CategoryService } from '../../category-service';
 import { GetCategoryPayload } from '../../../../shared/models/categories/get-category-payload';
 import { AddCategoryDto } from '../../../../shared/models/categories/add-category-payload';
+import { CATEGORY_ITEMS } from '../../../../shared/constants/category.constant';
 
 @Component({
   selector: 'app-add-category',
@@ -26,28 +27,27 @@ export class AddCategory implements OnInit {
   formBuilder = inject(FormBuilder);
   formSubmitted = false;
 
-  _items = [
-    {label: 'Expense', value: 'Expense'},
-    {label: 'Income', value: 'Income'},
-    {label: 'Savings', value: 'Savings'}
-  ];
+  _categoryItems = CATEGORY_ITEMS;
 
   filteredCategories: any[] = [];
 
 
-  constructor(public ref: DynamicDialogRef) {}
+  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {}
+
   close() {
     this.ref.close();
   }
 
   ngOnInit(): void {
     this.initializeForm();
+    console.log(this.config.data);
   }
 
   initializeForm(){
     this.categoryFormGroup = this.formBuilder.group({
       categoryName: ['', [Validators.required]],
-      categoryType: ['', [Validators.required]]
+      categoryType: ['', [Validators.required]],
+      userId: [this.config.data.userId, [Validators.required]]
     })
   }
 
@@ -57,7 +57,8 @@ export class AddCategory implements OnInit {
     if (this.categoryFormGroup.valid) {
       const dto: AddCategoryDto = {
         categoryName: this.categoryFormGroup.value.categoryName,
-        categoryType: this.categoryFormGroup.value.categoryType
+        categoryType: this.categoryFormGroup.value.categoryType,
+        userId: this.categoryFormGroup.value.userId,
       };
 
       this.categoryService.postCategory(dto).subscribe({

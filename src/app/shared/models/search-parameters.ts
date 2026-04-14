@@ -10,6 +10,7 @@ export interface SearchParameter{
 
 // supplier
 export interface CategoriesParameters extends SearchParameter{
+    userId : string;
 }
 
 export interface TransactionParameteres extends SearchParameter{

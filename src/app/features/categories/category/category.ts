@@ -5,7 +5,7 @@ import { GetCategoryPayload } from '../../../shared/models/categories/get-catego
 import { Metadata } from '../../../shared/models/metadata';
 import {FormsModule} from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
-import { finalize } from 'rxjs';
+import { every, finalize } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import {MatPaginatorModule, MatPaginator, PageEvent} from '@angular/material/paginator';
 import { ViewChild } from '@angular/core';
@@ -15,13 +15,17 @@ import { PrimeIcons } from 'primeng/api';
 import { PaginatorModule } from 'primeng/paginator';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { AddCategory } from '../add-category/add-category/add-category';
-import { MessageService } from 'primeng/api';
+import { MessageService, MenuItem, ConfirmationService  } from 'primeng/api';
+import { MenuModule } from 'primeng/menu';
+import { AddCategoryDto } from '../../../shared/models/categories/add-category-payload';
+import { DeleteCategoryDTO } from '../../../shared/models/categories/delete-category-dto';
+import { UpdateCategory } from '../update-category/update-category';
 
 @Component({
   selector: 'app-category',
-  imports: [FormsModule, CommonModule, MatPaginatorModule, ButtonModule, PaginatorModule,ButtonModule ],
+  imports: [FormsModule, CommonModule, MatPaginatorModule, ButtonModule, PaginatorModule, ButtonModule, MenuModule, ],
   templateUrl: './category.html',
-  providers: [DialogService],
+  providers: [DialogService,  ],
   styleUrl: './category.css',
 })
 export class Category implements OnInit{
@@ -30,13 +34,16 @@ export class Category implements OnInit{
   private toastrService = inject(ToastrService);
   private dialogService = inject(DialogService);
   private messageService = inject(MessageService);
+  private confirmationService = inject(ConfirmationService);
 
-
-   ref: DynamicDialogRef<any> | null = null;
-
+  ref: DynamicDialogRef<any> | null = null;
 
   // category items
   category : GetCategoryPayload[] = [];
+  //menu items
+  menuItems : MenuItem[] | undefined;
+
+  userId: string = '2c56b562-6014-4374-b85b-7bf36316a22c'; // need to change when auth service has been created
 
   // table variables
   isLoading = signal(true);
@@ -50,7 +57,8 @@ export class Category implements OnInit{
     pageSize: 10,
     searchTerm: '',
     isArchived: false,
-    isDeleted: false
+    isDeleted: false,
+    userId: this.userId,
   };
 
    @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -59,6 +67,22 @@ export class Category implements OnInit{
     this.getCategories$();
   }
 
+  getMenuItems(category: GetCategoryPayload){
+    return [
+      { 
+        label: 'Edit', 
+        icon: 'pi pi-fw pi-pencil', 
+        styleClass: 'text-blue-500',
+        command: () => this.editCategory(category)
+      },
+      {
+        label: 'Delete', 
+        icon: 'pi pi-fw pi-trash', 
+        styleClass: 'text-red-500',
+        command: () => this.deleteCategory(category)
+      }
+    ]
+  }
 
   // onPageChange(event: PageEvent) {
   //   this.searchParams.pageNumber = event.pageIndex + 1;
@@ -80,17 +104,37 @@ export class Category implements OnInit{
       finalize( () => 
         setTimeout(() => {
           this.isLoading.set(true);
-        }, 200) )
+        }, 0) )
     )
     .subscribe({
       next: (res) => {
         if (res.statusCode == 200){
           this.category = res.data.categories;
           this.paginatorMetadata = res.data.metadata;
+          // console.log(JSON.stringify(this.category))
+        } else if (res.statusCode == 404){
+          this.messageService.add({
+            severity: 'info',
+            summary: 'No Category Found',
+            detail: res.message,
+            life: 3000
+          })
+        } else {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: res.message,
+            life: 3000
+          });
         }
       },
       error: (err) => {
-        this.toastrService.error(err.message);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Error fetching data. Please contact support.',
+            life: 3000
+          });
       }
     });
   }
@@ -106,13 +150,70 @@ export class Category implements OnInit{
       width: '400px',
       height: '270px',
       modal: true,
+      data: {
+        userId: '2c56b562-6014-4374-b85b-7bf36316a22c'
+      }
       });
 
-      this.ref?.onClose.subscribe((isSuccess: boolean)=> {
+      this.ref?.onClose.subscribe((isSuccess: boolean) => {
         if(isSuccess){ 
           this.getCategories$();
         } 
       });
+  }
+
+  editCategory(category: GetCategoryPayload){
+    this.ref = this.dialogService.open(UpdateCategory,{
+      header: 'Update Category',
+      width: '400px',
+      height: '270px',
+      modal: true,
+      closable: true,
+      data: category
+    });
+    
+    this.ref?.onClose.subscribe((isSuccess: boolean) => {
+      if(isSuccess){ 
+        this.getCategories$();
+      } 
+    });
+  }
+
+  deleteCategory(category: GetCategoryPayload){
+    this.confirmationService.confirm({
+      message: `Are you sure you want to delete ${category.categoryName}?`,
+      header: 'Confirm Delete',
+      icon: 'pi pi-exclamation-triangle',
+      accept: () => {
+        var dto : DeleteCategoryDTO = {
+          categoryId: category.categoryId,
+          userId: category.userId
+        };
+        this.categoryService.deleteCategory(dto).subscribe({
+          next: (res) => {
+            if (res.statusCode == 200){
+              this.getCategories$();
+              this.messageService.add(
+                {
+                  severity: 'success',
+                  summary: 'Deleted',
+                  detail: `${category.categoryName} removed`
+                }
+              );
+            } else{
+              this.messageService.add(
+                {
+                  severity: 'error',
+                  summary: 'Operation Error',
+                  detail: `${res.message}`
+                }
+              );
+            }
+          }
+        });
+      }
+      
+    });
   }
 
 }
