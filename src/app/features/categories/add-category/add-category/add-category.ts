@@ -102,5 +102,4 @@ export class AddCategory implements OnInit {
       const control = this.categoryFormGroup.get(controlName);
       return control?.invalid && (control.touched || this.formSubmitted);
   }
-
 }

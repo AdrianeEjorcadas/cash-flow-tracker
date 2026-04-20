@@ -3,23 +3,41 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'login',
         pathMatch: 'full'
     },
     {
-        path: 'dashboard',
-        loadComponent: () => import('./features/dashboard/dashboard-view/dashboard-view').then(m => m.DashboardView),
-        title: 'Dashboard ~ Cashflow Tracker'
+        path: 'login',
+        loadComponent: () => import('../app/features/auth/login/login').then(m => m.Login),
+        title: 'Login ~ Cashflow Tracker'
     },
     {
-        path: 'categories',
-        title: 'Categories ~ Cashflow Tracker',
-        loadComponent: () => import('./features/categories/category/category').then(m => m.Category)
-    },
-    {
-        path: 'transactions',
-        title: 'Transactions ~ Cashflow Tracker',
-        loadComponent: () => import('./features/transaction/transaction-view/transaction-view').then(m => m.TransactionView)
+        path: 'home',
+        loadComponent: () => import('./features/main/main-page/main-page').then(m => m.MainPage),
+        title: 'Home ~ Cashflow Tracker',
+
+        children: [
+            {
+                path: '',
+                redirectTo: 'dashboard',
+                pathMatch: 'full'
+            },
+            {
+                path: 'dashboard',
+                loadComponent: () => import('./features/dashboard/dashboard-view/dashboard-view').then(m => m.DashboardView),
+                title: 'Dashboard ~ Cashflow Tracker',
+            },
+            {
+                path: 'categories',
+                title: 'Categories ~ Cashflow Tracker',
+                loadComponent: () => import('./features/categories/category/category').then(m => m.Category)
+            },
+            {
+                path: 'transactions',
+                title: 'Transactions ~ Cashflow Tracker',
+                loadComponent: () => import('./features/transaction/transaction-view/transaction-view').then(m => m.TransactionView)
+            },
+        ]
     },
     {
         path: '**',
