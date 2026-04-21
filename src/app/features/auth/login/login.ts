@@ -45,16 +45,18 @@ export class Login implements OnInit {
     });
   }
 
-  onSubmit(){
-    if(this.loginFormGroup.valid){
+  onSubmit() {
+    if (this.loginFormGroup.valid) {
       this.formSubmitted = true;
-      const dto : LoginDto = {
-        email : this.loginFormGroup.value.email,
-        password : this.loginFormGroup.value.password
+
+      const dto: LoginDto = {
+        email: this.loginFormGroup.value.email,
+        password: this.loginFormGroup.value.password
       };
+
       this.authService.login(dto).subscribe({
         next: (res) => {
-          if (res.statusCode === 200){
+          if (res.statusCode === 200) {
             this.messageService.add({
               severity: 'success',
               summary: 'Success',
@@ -63,27 +65,19 @@ export class Login implements OnInit {
             });
             this.loginFormGroup.reset();   // ✅ reset only on success
             this.router.navigate(['/home']);
-          } else if(res.statusCode === 401) {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Login Failed',
-              detail: res.message,
-              life: 3000
-            });
-            this.loginFormGroup.reset();
           }
-        }, 
-        error: () =>{
+          this.formSubmitted = false; // ✅ reset flag after success
+        },
+        error: (err) => {
           this.messageService.add({
             severity: 'error',
-            summary: 'Error on login',
-            detail: 'Something went wrong',
+            summary: 'Login Failed',
+            detail: "Invalid credentials",
             life: 3000
           });
+          this.formSubmitted = false; // ✅ reset flag after error
         }
       });
-      
-      this.formSubmitted = false;
     }
   }
 

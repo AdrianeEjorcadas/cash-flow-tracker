@@ -65,7 +65,7 @@ export class NavBar implements OnInit{
     this.authService.logout().subscribe({
       next: (res) => {
         if (res.statusCode === 200){
-          this.router.navigate(['login']);
+          this.router.navigate(['/login']);
           this.messageService.add({
             severity: 'success',
             summary: 'Success',
