@@ -49,7 +49,7 @@ export class Category implements OnInit{
 
   userDetails: userDetails | undefined;
 
-  userId: string | null = null; // need to change when auth service has been created
+  userId: string | undefined; // need to change when auth service has been created
 
   // table variables
   isLoading = signal(true);
@@ -70,12 +70,7 @@ export class Category implements OnInit{
    @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   ngOnInit(): void {
-    this.getCategories$();
-  }
-
-  getUserDetails(){
-    this.authService.laodUser().subscribe();
-    this.userDetails = this.authService.user;
+    this.loadUserDetails();
   }
 
   getMenuItems(category: GetCategoryPayload){
@@ -95,17 +90,26 @@ export class Category implements OnInit{
     ]
   }
 
-  // onPageChange(event: PageEvent) {
-  //   this.searchParams.pageNumber = event.pageIndex + 1;
-  //   this.searchParams.pageSize = event.pageSize; 
-  //   this.getCategories$();
-  // }
 
   onPageChange(event: any) {
     this.searchParams.pageNumber = (event.page ?? 0) + 1;
     this.searchParams.pageSize = event.rows ?? 10;
 
     this.getCategories$();
+  }
+
+  loadUserDetails(){
+    this.authService.loadUser().subscribe({
+      next: (res) => {
+        this.userDetails = res.data;
+        
+        this.searchParams = {
+          ...this.searchParams,
+          userId: this.authService.user?.userId ?? "",
+        }
+        this.getCategories$();
+      }      
+    });
   }
 
   getCategories$(){

@@ -13,8 +13,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, IconFieldModule, InputIconModule, InputTextModule, NgOptimizedImage, MessageModule, NgClass],
-  providers: [MessageService],
+  imports: [ReactiveFormsModule, IconFieldModule, InputIconModule, InputTextModule, NgOptimizedImage, MessageModule, ],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

@@ -23,7 +23,14 @@ export class AuthService {
     );
   }
 
-  laodUser(): Observable<ReturnResponsePayload<userDetails>> {
+  logout():Observable<ReturnResponsePayload<string>>{
+    return this.http.post<ReturnResponsePayload<string>>(`${this.url}/logout`, null)
+    .pipe(
+      catchError(err => throwError(()=> err))
+    );
+  }
+
+  loadUser(): Observable<ReturnResponsePayload<userDetails>> {
     return this.http.get<ReturnResponsePayload<userDetails>>(`${this.url}/me`)
     .pipe(
       tap(user => this.currentUser = user.data),
