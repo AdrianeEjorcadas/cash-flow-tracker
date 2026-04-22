@@ -1,0 +1,160 @@
+<div class="min-h-screen md:flex items-center justify-center bg-bg-dark/30">
+        <!-- REGISTRATION SECTION -->
+     <div class="flex flex-col items-center justify-start gap-10 pt-30 bg-bg-dark/30 px-6 lg:px-20 min-h-screen">
+        <div class="flex flex-col border-amber-50 gap-2 items-center justify-center">
+                <img ngSrc="/assets/images/ghost-logo.svg"
+                    alt="Hero Illustration"
+                    width="400"
+                    height="400"
+                    class="w-10 h-auto" />
+            <h1 class="text-4xl text-white/80 font-semibold tracking-widest">cash flow tracker</h1>
+        </div>
+
+        <div class="flex flex-col">
+            <h2 class="text-white/80 text-2xl text-center">Create Your Account Now </h2>
+            <h3 class="text-white/30 text-xs text-center w-100">
+                Create your account to unlock smart cash flow tools and a seamless journey designed around your financial goals.
+            </h3>
+        </div>
+
+        <!-- REGISTRATION FORM -->
+         <div class="card flex justify-start mt-0">
+            <form (ngSubmit)="onSubmit()" [formGroup]="registerFormGroup" [appCompareInputValidate]="['password', 'confirmPassword']" class="flex flex-col gap-2">  
+                <!-- FIRST NAME -->
+                <div class="flex flex-col gap-2 w-full">
+                        <label for="firstName" class="tracking-wider w-32 
+                            uppercase text-xs text-white/50 flex flex-row gap-2">first name:
+                        </label>
+                        <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2
+                                focus-within:bg-accent-hover/10 focus-within:-accent-hover focus-within:border-accent-hove 
+                                transition-all duration-300">
+                            <i class="fa-regular fa-address-card text-white/20 text-lg text-center"></i>
+                            <input type="text" 
+                                formControlName="firstName"
+                                class="text-xs text-white tracking-wider w-75 -0 focus:ring-0 focus:outline-none" 
+                                title="First name" placeholder="First name">
+                        </div>
+                            @if (registerFormGroup.get('firstName')?.invalid && registerFormGroup.get('firstName')?.touched) {
+                                <div class="text-red-400 text-xs">
+                                    @if (registerFormGroup.get('firstName')?.errors?.['required']) {
+                                        <p> First name is required </p>
+                                    }
+                                </div>
+                            }
+                        <div class="w-full px-8 flex justify-end">
+                        </div>  
+                </div>
+
+                <!-- LAST NAME -->
+                <div class="flex flex-col gap-2 w-full">
+                        <label for="lastName" class="tracking-wider w-32 
+                            uppercase text-xs text-white/50 flex flex-row gap-2">last name:
+                        </label>
+                        <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2
+                                focus-within:bg-accent-hover/10 focus-within:-accent-hover focus-within:border-accent-hove 
+                                transition-all duration-300">
+                            <i class="fa-solid  fa-address-card text-white/20 text-lg text-center"></i>
+                            <input type="text" 
+                                formControlName="lastName"
+                                class="text-xs text-white tracking-wider w-75 -0 focus:ring-0 focus:outline-none" 
+                                title="Last name" placeholder="Last name">
+                        </div>
+                        @if (registerFormGroup.get('lastName')?.invalid && registerFormGroup.get('lastName')?.touched) {
+                            <div class="text-red-400 text-xs">
+                                @if (registerFormGroup.get('lastName')?.errors?.['required']) {
+                                    <p> Last name is required </p>
+                                }
+                            </div>
+                        }
+                        <div class="w-full px-8 flex justify-end">
+                        </div>  
+                </div>
+
+                <!-- EMAIL-->
+                <div class="flex flex-col gap-2 w-full">
+                        <label for="email" class="tracking-wider w-32 
+                            uppercase text-xs text-white/50 flex flex-row gap-2">email address:
+                        </label>
+                        <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2
+                                focus-within:bg-accent-hover/10 focus-within:-accent-hover focus-within:border-accent-hove 
+                                transition-all duration-300">
+                            <i class="fa-regular fa-envelope text-white/20 text-lg text-center"></i>
+                            <input type="text" 
+                                formControlName="email"
+                                class="text-xs text-white tracking-wider w-75 -0 focus:ring-0 focus:outline-none" 
+                                title="Email address" placeholder="juan.delacruz@example.com">
+                        </div>
+                        @if (registerFormGroup.get('email')?.invalid && registerFormGroup.get('email')?.touched) {
+                            <div class="text-red-400 text-xs">
+                                @if (registerFormGroup.get('email')?.errors?.['required']) {
+                                    <p> Email address is required </p>
+                                }
+                                @if (registerFormGroup.get('email')?.errors?.['email']) {
+                                    <p> Invalid Email </p>
+                                }
+                            </div>
+                        }
+                        <div class="w-full px-8 flex justify-end"></div>  
+                </div>
+                
+                <!-- PASSWORD -->
+                <div class="flex flex-col gap-2 w-full">
+                    <label class="tracking-wider uppercase text-xs text-white/50">Password:</label>
+                    <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2">
+                        <i class="fa-solid fa-lock text-white/20 text-lg"></i>
+                        <input type="password" formControlName="password"
+                            class="text-xs text-white tracking-wider w-75 focus:ring-0 focus:outline-none"
+                            placeholder="Enter password">
+                    </div>
+                    @if (registerFormGroup.get('password')?.invalid && registerFormGroup.get('password')?.touched) {
+                        <div class="text-red-400 text-xs">
+                            @if (registerFormGroup.get('password')?.errors?.['required']) {
+                                <p>Password is required</p>
+                            }
+                            @if (registerFormGroup.get('password')?.errors?.['minlength']) {
+                                <p>Password must be at least 8 characters</p>
+                            }
+                            @if (registerFormGroup.get('password')?.errors?.['pattern']) {
+                                <p>Must include uppercase, lowercase, digit, <span class="block">and special character</span></p>
+                            }
+                        </div>  
+                    }
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="flex flex-col gap-2 w-full">
+                    <label class="tracking-wider uppercase text-xs text-white/50">Confirm Password:</label>
+                    <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2">
+                        <i class="fa-solid fa-lock text-white/20 text-lg"></i>
+                        <input type="password" formControlName="confirmPassword"
+                            class="text-xs text-white tracking-wider w-75 focus:ring-0 focus:outline-none"
+                            placeholder="Re-enter password">
+                    </div>
+                   <!-- Required error -->
+                        @if (registerFormGroup.get('confirmPassword')?.errors?.['required'] 
+                                && registerFormGroup.get('confirmPassword')?.touched) {
+                            <p class="text-red-400 text-xs mt-1">Confirm password is required</p>
+                        }
+                        <!-- Mismatch error (group-level) -->
+                        @else if (registerFormGroup.errors?.['compareValueError'] 
+                                && registerFormGroup.get('confirmPassword')?.touched) {
+                            <p class="text-red-400 text-xs mt-1">Passwords do not match</p>
+                        }
+                </div>
+
+                <!-- ACTION BUTTON -->
+                <button 
+                    type="submit"
+                    [disabled]="formSubmitted || registerFormGroup.invalid"
+                    class="py-2 rounded-lg mt-2
+                            text-white/80 hover:cursor-pointer bg-accent-hover/20 border border-accent-hover/80 
+                            hover:bg-accent-hover/30 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                    <span>{{ formSubmitted ? 'Signing up...' : 'Sign up' }}</span>
+                </button>
+
+            </form>
+
+         </div>
+    </div>  
+</div>  

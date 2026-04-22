@@ -1,10 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { ReturnResponsePayload } from '../models/return-response-payload';
 import { userDetails } from '../models/auth/user-details-payload';
 import { LoginDto } from '../models/auth/login-dto';
+import { RegisterUserDto } from '../../features/auth/register/registerUserDto';
+import { ConfirmEmailDto } from '../../features/auth/confirm-email/confirm-email-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -27,6 +29,27 @@ export class AuthService {
     return this.http.post<ReturnResponsePayload<string>>(`${this.url}/logout`, null)
     .pipe(
       catchError(err => throwError(()=> err))
+    );
+  }
+
+  registerUser(dto: RegisterUserDto): Observable<ReturnResponsePayload<string>>{
+    return this.http.post<ReturnResponsePayload<string>>(`${this.url}/register`, dto)
+    .pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
+  confirmEmail(dto: ConfirmEmailDto): Observable<ReturnResponsePayload<string>>{
+
+    let params = new HttpParams();
+
+    Object.entries(dto).forEach(([key, value]) => {
+      params = params.set(key, value as string);
+    });
+
+    return this.http.get<ReturnResponsePayload<string>>(`${this.url}/confirm-email?${params}`)
+    .pipe(
+      catchError(err => throwError(() =>  err))
     );
   }
 

@@ -15,6 +15,18 @@ export const routes: Routes = [
         canActivate: [loginGuard],
     },
     {
+        path: 'register',
+        loadComponent: () => import('../app/features/auth/register/register').then(m => m.Register),
+        title: 'Register ~ Cashflow Tracker',
+        canActivate: [loginGuard],
+    },
+    {
+        path: 'confirm-email',
+        loadComponent: () => import('../app/features/auth/confirm-email/confirm-email').then(m => m.ConfirmEmail),
+        title: 'Confirming Email',
+        canActivate: [loginGuard],
+    },
+    {
         path: 'home',
         loadComponent: () => import('./features/main/main-page/main-page').then(m => m.MainPage),
         title: 'Home ~ Cashflow Tracker',

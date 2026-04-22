@@ -63,10 +63,18 @@ export class Login implements OnInit {
               detail: res.message,
               life: 3000,
             });
-            this.loginFormGroup.reset();   // ✅ reset only on success
+            // this.loginFormGroup.reset();
             this.router.navigate(['/home']);
+          } else if(res.statusCode === 401){
+            this.messageService.add({
+              severity: 'info',
+              summary: 'Information',
+              detail: res.message,
+              life: 3000,
+            });
           }
-          this.formSubmitted = false; // ✅ reset flag after success
+          this.loginFormGroup.reset();
+          this.formSubmitted = false; //  reset flag after success
         },
         error: (err) => {
           this.messageService.add({
@@ -75,10 +83,14 @@ export class Login implements OnInit {
             detail: "Invalid credentials",
             life: 3000
           });
-          this.formSubmitted = false; // ✅ reset flag after error
+          this.formSubmitted = false; // reset flag after error
         }
       });
     }
+  }
+
+  registerPage(){
+    this.router.navigate(['/register']);  
   }
 
   
