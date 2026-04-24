@@ -27,6 +27,12 @@ export const routes: Routes = [
         canActivate: [loginGuard],
     },
     {
+        path: 'forgot-password',
+        loadComponent: () => import('../app/features/auth/forgot-password/forgot-password').then(m => m.ForgotPassword),
+        title: 'Forgot Password ~ Cashflow Tracker',
+        canActivate: [loginGuard],
+    },
+    {
         path: 'home',
         loadComponent: () => import('./features/main/main-page/main-page').then(m => m.MainPage),
         title: 'Home ~ Cashflow Tracker',

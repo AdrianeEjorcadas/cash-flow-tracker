@@ -93,6 +93,10 @@ export class Login implements OnInit {
     this.router.navigate(['/register']);  
   }
 
+  forgotAccountPage(){
+    this.router.navigate(['/forgot-password']);
+  }
+
   
 
    isInvalid(controlName: string) {

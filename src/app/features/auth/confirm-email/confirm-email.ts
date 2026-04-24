@@ -8,7 +8,7 @@ import { ConfirmEmailDto } from './confirm-email-dto';
 
 @Component({
   selector: 'app-confirm-email',
-  imports: [NgOptimizedImage, ProgressSpinnerModule,],
+  imports: [ ProgressSpinnerModule,],
   templateUrl: './confirm-email.html',
   styleUrl: './confirm-email.css',
 })
@@ -22,14 +22,14 @@ export class ConfirmEmail implements OnInit{
 
 
   ngOnInit(): void {
-    this.confirmEmail();
-    this.redirectToLogin();
+    setTimeout(() => {
+      this.confirmEmail();
+      this.redirectToLogin();
+    }, 3000);
   }
 
   redirectToLogin(){
-    setTimeout(() => {
       this.router.navigate(['/login']);
-    }, 3000);
   }
 
 
