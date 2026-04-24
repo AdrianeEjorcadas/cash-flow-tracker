@@ -33,6 +33,12 @@ export const routes: Routes = [
         canActivate: [loginGuard],
     },
     {
+        path: 'reset-password',
+        loadComponent: () => import('../app/features/auth/reset-password/reset-password').then(m => m.ResetPassword),
+        title: 'Reset Password ~ Cashflow Tracker',
+        canActivate: [loginGuard],
+    },
+    {
         path: 'home',
         loadComponent: () => import('./features/main/main-page/main-page').then(m => m.MainPage),
         title: 'Home ~ Cashflow Tracker',

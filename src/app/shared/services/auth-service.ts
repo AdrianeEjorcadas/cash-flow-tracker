@@ -8,6 +8,7 @@ import { LoginDto } from '../models/auth/login-dto';
 import { RegisterUserDto } from '../../features/auth/register/registerUserDto';
 import { ConfirmEmailDto } from '../../features/auth/confirm-email/confirm-email-dto';
 import { ForgotPasswordDto } from '../../features/auth/forgot-password/forgot-password-dto';
+import { ResetPasswordDto } from '../../features/auth/reset-password/reset-password-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -58,6 +59,13 @@ export class AuthService {
     return this.http.post<ReturnResponsePayload<string>>(`${this.url}/forgot-password`,dto)
     .pipe(
       catchError( err => throwError(() => err))
+    );
+  }
+
+  resetPassword(dto: ResetPasswordDto): Observable<ReturnResponsePayload<string>>{
+    return this.http.post<ReturnResponsePayload<string>>(`${this.url}/reset-password`,dto)
+    .pipe(
+      catchError( err => throwError (() => err))
     );
   }
 
