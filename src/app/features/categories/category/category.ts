@@ -20,6 +20,8 @@ import { MenuModule } from 'primeng/menu';
 import { AddCategoryDto } from '../../../shared/models/categories/add-category-payload';
 import { DeleteCategoryDTO } from '../../../shared/models/categories/delete-category-dto';
 import { UpdateCategory } from '../update-category/update-category';
+import { AuthService } from '../../../shared/services/auth-service';
+import { userDetails } from '../../../shared/models/auth/user-details-payload';
 
 @Component({
   selector: 'app-category',
@@ -35,6 +37,8 @@ export class Category implements OnInit{
   private dialogService = inject(DialogService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
+  private authService = inject(AuthService);
+
 
   ref: DynamicDialogRef<any> | null = null;
 
@@ -43,7 +47,9 @@ export class Category implements OnInit{
   //menu items
   menuItems : MenuItem[] | undefined;
 
-  userId: string = '2c56b562-6014-4374-b85b-7bf36316a22c'; // need to change when auth service has been created
+  userDetails: userDetails | undefined;
+
+  userId: string | undefined; // need to change when auth service has been created
 
   // table variables
   isLoading = signal(true);
@@ -58,13 +64,13 @@ export class Category implements OnInit{
     searchTerm: '',
     isArchived: false,
     isDeleted: false,
-    userId: this.userId,
+    userId: "",
   };
 
    @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   ngOnInit(): void {
-    this.getCategories$();
+    this.loadUserDetails();
   }
 
   getMenuItems(category: GetCategoryPayload){
@@ -84,17 +90,26 @@ export class Category implements OnInit{
     ]
   }
 
-  // onPageChange(event: PageEvent) {
-  //   this.searchParams.pageNumber = event.pageIndex + 1;
-  //   this.searchParams.pageSize = event.pageSize; 
-  //   this.getCategories$();
-  // }
 
   onPageChange(event: any) {
     this.searchParams.pageNumber = (event.page ?? 0) + 1;
     this.searchParams.pageSize = event.rows ?? 10;
 
     this.getCategories$();
+  }
+
+  loadUserDetails(){
+    this.authService.loadUser().subscribe({
+      next: (res) => {
+        this.userDetails = res.data;
+        
+        this.searchParams = {
+          ...this.searchParams,
+          userId: this.authService.user?.userId ?? "",
+        }
+        this.getCategories$();
+      }      
+    });
   }
 
   getCategories$(){
@@ -151,7 +166,7 @@ export class Category implements OnInit{
       height: '270px',
       modal: true,
       data: {
-        userId: '2c56b562-6014-4374-b85b-7bf36316a22c'
+        userId: this.userDetails?.userId
       }
       });
 
@@ -187,7 +202,7 @@ export class Category implements OnInit{
       accept: () => {
         var dto : DeleteCategoryDTO = {
           categoryId: category.categoryId,
-          userId: category.userId
+          userId: this.userDetails?.userId ?? ""
         };
         this.categoryService.deleteCategory(dto).subscribe({
           next: (res) => {

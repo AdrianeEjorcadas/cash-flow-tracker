@@ -2,5 +2,5 @@ export interface GetCategoryPayload{
     categoryId: number,
     categoryName: string,
     categoryType: string,
-    userId: string
+    userId: string | null
 }

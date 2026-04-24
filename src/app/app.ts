@@ -7,7 +7,7 @@ import { MessageService, ConfirmationService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavBar, Footer, ToastModule, ConfirmDialogModule],
+  imports: [RouterOutlet, ToastModule, ConfirmDialogModule,],
   templateUrl: './app.html',
   providers: [MessageService, ConfirmationService],
   styleUrl: './app.css'

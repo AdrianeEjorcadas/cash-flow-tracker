@@ -1,0 +1,137 @@
+<div class="min-h-screen md:flex items-center justify-center bg-bg-dark/30">
+    <!-- HERO SECTION -->
+    <!-- <div class="hidden md:flex flex-1 items-center justify-center px-8
+        bg-linear-to-tl from-bg-dark/20 via-accent-primary/50 to-accent-primary/80">
+        <div class="flex justify-evenly w-full">
+            <div class="flex flex-col ">
+                <h2 class="text-4xl capitalize font-semibold text-text-heading">track <span class="text-accent-secondary">cash flow.</span></h2>
+                <h2 class="text-4xl capitalize font-semibold text-text-heading">build better <span class="text-purple-400">decisions.</span></h2>
+                <div class="pt-2">
+                    <p>Monitor income, manage expenses and grow your <span class="xl:block"> financial future with clarity</span></p>
+                </div>
+            </div>
+            
+            <div class="">   
+                <img ngSrc="/assets/images/hero_section.svg"
+                    alt="Hero Illustration"
+                    width="400"
+                    height="400"
+                    class="w-75 md:w-100 lg:w-125 h-auto" />
+            </div>
+        </div>
+    </div> -->
+
+    <!-- LOGIN SECTION -->
+     <div class="flex flex-col items-center justify-start gap-20 pt-50 bg-bg-dark/30 px-6 lg:px-20 min-h-screen">
+        <div class="flex flex-col border-amber-50 gap-2 items-center justify-center">
+                <img ngSrc="/assets/images/ghost-logo.svg"
+                    alt="Hero Illustration"
+                    width="400"
+                    height="400"
+                    class="w-10 h-auto" />
+            <h1 class="text-4xl text-white/80 font-semibold tracking-widest">cash flow tracker</h1>
+        </div>
+        
+        <div>
+            <div class="flex flex-col">
+                <h2 class="text-white/80 text-2xl  text-center">Sign in to your account</h2>
+                <h3 class="text-white/30 text-xs text-center">Enter your credentials to access your dashboard.</h3>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="card flex justify-start mt-7">
+                <form (ngSubmit)="onSubmit()" [formGroup]="loginFormGroup" class="flex flex-col gap-4">
+                    <!-- EMAIL ADDRESS -->
+                    <div class="flex flex-col gap-2 w-full">
+                        <label for="categoryName" class="tracking-wider w-32 
+                            uppercase text-xs text-white/50 flex flex-row gap-2">email address: 
+                            <span>
+                                @if (isInvalid('email')) {
+                                            <p-message severity="error" size="small" variant="simple">*</p-message>
+                                }
+                            </span>
+                        </label>
+                        <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2
+                                focus-within:bg-accent-hover/10 focus-within:-accent-hover focus-within:border-accent-hove 
+                                transition-all duration-300">
+                            <i class="fa-regular fa-envelope text-white/20 text-lg text-center"></i>
+                            <input type="text" 
+                                formControlName="email"
+                                class="text-xs text-white tracking-wider w-75 -0 focus:ring-0 focus:outline-none" 
+                                title="Email address" placeholder="juan.delacruz@example.com">
+                        </div>
+                        <div class="w-full px-8 flex justify-end">
+                        </div>  
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="flex flex-col gap-2 w-full">
+                        <div class="flex flex-row justify-between">
+                            <label for="categoryName" class="tracking-wider w-32 
+                            uppercase text-xs text-white/50 flex flex-row gap-2">password: 
+                                <span>
+                                    @if (isInvalid('password')) {
+                                                <p-message severity="error" size="small" variant="simple">*</p-message>
+                                    }
+                                </span>
+                        </label>
+                            <a (click)="forgotAccountPage()" class="text-blue-400/40 text-xs cursor-pointer hover:text-blue-400/60 transition-all duration-300">
+                                Forgot password?
+                            </a>
+                        </div>
+                            <div class="w-75 flex flex-row gap-2 border border-white/50 rounded-lg px-2 py-2
+                                    focus-within:bg-accent-hover/10 focus-within:-accent-hover focus-within:border-accent-hover 
+                                    transition-all duration-300">
+                                <i class="fa-solid fa-lock text-white/20 text-lg text-center"></i>
+                                <input type="password" 
+                                    formControlName="password"
+                                    class="text-xs text-white tracking-wider w-75 border-0 borderfocus:ring-0 focus:outline-none" 
+                                    title="Password" >
+                            </div>
+                    </div>
+
+                    <!-- ACTION BUTTON -->
+                    <button 
+                        type="submit"
+                        [disabled]="formSubmitted"
+                        class="py-2 rounded-lg
+                                text-white/80 hover:cursor-pointer bg-accent-hover/20 border border-accent-hover/80 
+                                hover:bg-accent-hover/30 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                        <span>{{ formSubmitted ? 'Signing in...' : 'Sign in' }}</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- THIRD PARTY LOG IN SECTION -->
+            <div class="flex flex-col">
+                <div class="flex flex-row items-center justify-center mt-3">
+                    <div class="my-1 mr-3 px-0 w-20 border-t border-white/10"></div>
+                    <p class="text-white/40 tracking-wider text-xs uppercase">or continue with</p>     
+                    <div class="my-1 ml-3 px-0 w-20 border-t border-white/10"></div>
+                </div>   
+
+                <!-- GOOGLE ACCOUNT SECTION -->
+                <div class="flex items-center justify-center mt-3">
+                    <button type="button" title=""
+                        class="flex items-center justify-center rounded-lg gap-1 py-2 px-3 border w-full border-white/20
+                        cursor-pointer hover:bg-white/10 hover:border-white/50 transition-all duration-300"
+                        >
+                        <i class="fa-brands fa-google bg-clip-text  text-[#4285F4]"></i>
+                        <span class="text-white/80 hover:text-white" >Google</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SIGN UP SECTION -->
+            <div class="flex flex-row text-white mt-8 items-center justify-center gap-2">
+                <p class="text-white/80 tracking-wider text-xs">Don't have an account?</p>
+                <a (click)="registerPage()" class="text-blue-400/60 tracking-wider text-sm cursor-pointer hover:text-blue-400 transition-all duration-300">Sign up</a>            
+            </div>
+
+        </div>
+
+       
+
+     </div>
+</div>
