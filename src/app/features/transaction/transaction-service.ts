@@ -1,0 +1,33 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { catchError, Observable, throwError } from 'rxjs';
+import { ReturnResponsePayload } from '../../shared/models/return-response-payload';
+import { GetTransactionPayload } from './get-transaction-payload';
+import { TransactionParameteres } from '../../shared/models/search-parameters';
+import { GetPagedTransactionPayload } from './get-paged-transaction-payload';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TransactionService {
+  private http = inject(HttpClient);
+  private url = `${environment.apiUrl}/transaction`;
+  
+  getTransactions$(parameters: TransactionParameteres) : Observable<ReturnResponsePayload<GetPagedTransactionPayload>>{
+    
+    let params = new HttpParams();
+    
+    //convert obj to params[key-value pair]
+    Object.entries(parameters).forEach(([key, value]) => {
+      params = params.set(key, value as any);
+    });
+
+    return this.http.get<ReturnResponsePayload<GetPagedTransactionPayload>>(`${this.url}/get-transactions?${params}`)
+    .pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
+
+}

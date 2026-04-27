@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { userDetails } from '../models/auth/user-details-payload';
@@ -17,6 +17,7 @@ export class NavBar implements OnInit{
   private router = inject(Router);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
+  private cdr = inject(ChangeDetectorRef);
 
   public userDetails : userDetails | undefined;
 
@@ -32,7 +33,8 @@ export class NavBar implements OnInit{
     this.authService.loadUser().subscribe({
       next: (res) => {
         this.userDetails = res.data;
-        console.log(this.userDetails);
+        this.cdr.detectChanges();
+        // console.log(this.userDetails);
       }
     });
   }
