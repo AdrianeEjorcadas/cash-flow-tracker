@@ -159,6 +159,15 @@ export class Category implements OnInit{
       return index + 1 + (this.paginator.pageIndex * this.paginator.pageSize);
   }
 
+  search(){
+    this.getCategories$();
+  }
+
+  refresh(){
+    this.searchParams.searchTerm = "";
+    this.getCategories$();
+  }
+
   openDialog(){
     this.ref = this.dialogService.open(AddCategory,{
       header: 'Add Category',

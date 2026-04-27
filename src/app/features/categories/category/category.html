@@ -8,7 +8,8 @@
             class="px-1 flex flex-row items-center rounded-md 
             bg-white/10 text-sm text-white border border-white/10">
             <i class="fa-solid fa-magnifying-glass text-xs text-gray-400"></i>
-            <input [(ngModel)]="searchParams.searchTerm" type="text" title="search" class="px-2 py-1 focus:outline-none tracking-wide" placeholder="search category...">
+            <input [(ngModel)]="searchParams.searchTerm" (keyup.enter)="search()"
+                type="text" title="search" class="px-2 py-1 focus:outline-none tracking-wide" placeholder="search category..." >
         </div>
         <!-- ACTION BUTTON -->
          <div class="flex flex-row gap-2">
@@ -26,7 +27,7 @@
                 class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
                 bg-blue-500/10 text-sm text-white border border-white/10
                 cursor-pointer hover:bg-blue-500/20 transition-all duration-150"
-                (click)="getCategories$()">
+                (click)="refresh()">
                 <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
                 <!-- <span  class="text-sm tracking-wide">Refresh</span> -->
             </button>
