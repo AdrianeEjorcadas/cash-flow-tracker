@@ -19,6 +19,7 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TransactionDetails } from '../transaction-details/transaction-details';
 import { AddTransaction } from '../add-transaction/add-transaction';
 import { DeleteTransactionPayload } from '../delete-transaction-payload';
+import { UpdateTransaction } from '../update-transaction/update-transaction';
 
 @Component({
   selector: 'app-transaction-view',
@@ -84,7 +85,7 @@ export class TransactionView implements OnInit {
         label: 'Edit', 
         icon: 'pi pi-fw pi-pencil', 
         styleClass: 'text-blue-500',
-        command: () => this.editTransaction()
+        command: () => this.editTransaction(transaction)
       },
       {
         label: 'Delete', 
@@ -177,12 +178,18 @@ export class TransactionView implements OnInit {
 
   }
 
-  editTransaction(){
-    this.messageService.add({
-      severity: 'info',
-      summary: 'Edit Transaction',
-      detail: 'edit transaction option.',
-      life: 3000
+  editTransaction(transaction: GetTransactionPayload){
+    this.ref =this.dialogService.open(UpdateTransaction, {
+      header: 'Update transaction',
+      width: '300px',
+      modal: true,
+      closable: true,
+      data: transaction
+    });
+
+    this.ref?.onClose.subscribe((isUpdated: boolean) => {
+      if (isUpdated)
+         this.getTransactions$();
     });
   }
 
@@ -223,5 +230,5 @@ export class TransactionView implements OnInit {
     });
   }
 
-  
+
 }

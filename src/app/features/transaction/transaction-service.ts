@@ -10,6 +10,7 @@ import { GetCategoryPayload } from '../../shared/models/categories/get-category-
 import { CategoryPagedPayload } from '../../shared/models/categories/get-category-paged-payload';
 import { AddTransactionPayload } from './add-transaction/add-transaction-payload';
 import { DeleteTransactionPayload } from './delete-transaction-payload';
+import { UpdateTransactionPayload } from './update-transaction/update-transaction-payload';
 
 @Injectable({
   providedIn: 'root',
@@ -51,6 +52,13 @@ export class TransactionService {
     });
 
     return this.http.delete<ReturnResponsePayload<string>>(`${this.url}/delete-transaction?${params}`)
+    .pipe(
+      catchError(err => throwError(()=> err))
+    );
+  }
+
+  patchTransaction(dto: UpdateTransactionPayload): Observable<ReturnResponsePayload<string>>{
+    return this.http.patch<ReturnResponsePayload<string>>(`${this.url}/update-transaction`, dto)
     .pipe(
       catchError(err => throwError(()=> err))
     );
