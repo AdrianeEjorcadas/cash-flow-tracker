@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { catchError, Observable, throwError } from 'rxjs';
+import { catchError, map, Observable, throwError } from 'rxjs';
 import { ReturnResponsePayload } from '../../shared/models/return-response-payload';
 import { CategoryPagedPayload} from '../../shared/models/categories/get-category-paged-payload';
 import { CategoriesParameters } from '../../shared/models/search-parameters';
@@ -9,6 +9,7 @@ import { GetCategoryPayload } from '../../shared/models/categories/get-category-
 import { AddCategoryDto } from '../../shared/models/categories/add-category-payload';
 import { DeleteCategoryDTO } from '../../shared/models/categories/delete-category-dto';
 import { UpdateCategoryPayload } from '../../shared/models/categories/update-category-payload';
+import { CategoryOptionsPayload } from './category-options-payload';
 
 @Injectable({
   providedIn: 'root',
@@ -64,5 +65,21 @@ export class CategoryService {
     );
   }
   
+  getCategoriesByUser$(userId: string): Observable<ReturnResponsePayload<GetCategoryPayload[]>>{
+    return this.http.get<ReturnResponsePayload<GetCategoryPayload[]>>(`${this.url}/categories?userId=${userId}`)
+    .pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
+   // Mapped version — only returns what autocomplete needs
+  getCategoryOptions$(userId: string): Observable<CategoryOptionsPayload[]> {
+    return this.getCategoriesByUser$(userId).pipe(
+      map(response => response.data.map(c => ({
+        categoryId: c.categoryId,
+        categoryName: c.categoryName
+      })))
+    );
+  }
 
 }

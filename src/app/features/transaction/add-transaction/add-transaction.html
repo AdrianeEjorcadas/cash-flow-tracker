@@ -1,1 +1,99 @@
-<p>add-transaction works!</p>
+<div class="mt-2">
+    <form type="submit" [formGroup]="transactionFormGroup" (ngSubmit)="submit()"
+        class="flex flex-col gap-4 w-full">
+        <!-- TRANSACTION NAME -->
+         <div class="flex flex-col gap-1">
+            <p-floatlabel variant="on">
+                <input pInputText type="text" id="transactionName" autocomplete="off"
+                    formControlName="transactionName" [invalid]="isInvalid('transactionName')" pSize="small"
+                    class="w-full"/>
+                    <label for="transactionName">Transaction name</label>
+            </p-floatlabel>
+                @if (isInvalid('transactionName')) {
+                    <p-message severity="error" size="small" variant="simple">Transaction name is required.</p-message>
+                    @if (isMinMaxLength('transactionName')) {
+                        <p-message severity="error" size="small" variant="simple">Transaction name should be 3 or more char.</p-message>
+                    }
+                }
+         </div>
+
+         <!-- CATEGORY NAME -->
+        <div class="flex flex-col gap-1">
+            <p-floatlabel variant="on">
+                <p-select
+                    id="category"
+                    formControlName="category"
+                    class="w-full"
+                    [options]="categories"
+                    optionLabel="categoryName"
+                    optionValue="categoryId"
+                    [filter]="true"
+                    filterBy="categoryName"
+                    [showClear]="true"
+                    [loading]="loadingCategories"
+                    appendTo="body">
+                </p-select>
+                <label for="category">Category name</label>
+            </p-floatlabel>
+            @if (isInvalid('category')) {
+                <p-message severity="error" size="small" variant="simple">Category is required.</p-message>
+            }
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="flex flex-col gap-1">
+            <p-floatlabel variant="on">
+                <p-inputnumber 
+                    class="w-full" id="amount"
+                    formControlName="amount" inputId="currency-ph" mode="currency" currency="PHP" locale="en-PH" />
+                    <label for="amount">Amount</label>
+                </p-floatlabel>
+            @if (isInvalid('amount')) {
+                <p-message severity="error" size="small" variant="simple">Amount is required.</p-message>
+            }
+        </div>
+
+        
+        <!-- TRANSACTION DATE -->
+         <div class="flex flex-col gap-1">
+            <p-floatlabel variant="on">
+                <p-datepicker 
+                    class="w-full text-xs"
+                    id="transactionDate" formControlName="transactionDate" appendTo="body" [showButtonBar]="true">
+                </p-datepicker>
+                <label for="transactionDate">Transaction date</label>
+            </p-floatlabel>
+         </div>
+
+         <!-- NOTE -->
+          <div class="flex flex-col gap-1">
+            <p-iftalabel>
+                <textarea 
+                    class="bg-black  pt-6 px-3 text-xs w-full border rounded-lg border-white/40 hover:border-white/50"
+                    pTextarea id="note" formControlName="note" rows="5" cols="30" style="resize: none"></textarea>
+                <label for="note">Note ~</label>
+            </p-iftalabel>
+          </div>
+
+        <!-- button -->
+        <div class="card flex justify-center gap-2">
+            <button pButton type="button" 
+                (click)="close()"
+                class="w-20 bg-red-400/20 px-2 py-2 rounded-lg flex flex-row gap-1 cursor-pointer
+                border border-red-400/40 hover:border-red-400/50
+                hover:bg-red-400/50 duration-300 transition-all">
+                <i class="pi pi-times" pButtonIcon></i>
+                <span pButtonLabel>Cancel</span>
+            </button>
+
+            <button pButton type="submit" 
+                class="w-20 bg-bg-dark/80 px-2 py-2 rounded-lg flex flex-row gap-1 justify-center cursor-pointer
+                    border border-white/20 hover:border-white/50
+                hover:bg-bg-dark duration-300 transition-all">
+                <i class="pi pi-check" pButtonIcon></i>
+                <span pButtonLabel>Save</span>
+            </button>
+        </div>
+
+    </form>
+</div>

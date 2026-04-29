@@ -17,6 +17,7 @@ import {ButtonModule} from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TransactionDetails } from '../transaction-details/transaction-details';
+import { AddTransaction } from '../add-transaction/add-transaction';
 
 @Component({
   selector: 'app-transaction-view',
@@ -141,12 +142,24 @@ export class TransactionView implements OnInit {
     this.getTransactions$();
   }
 
-  openDialog(){
-
-  }
-
   search(){
     this.getTransactions$();
+  }
+
+  addTransaction(){
+    this.ref = this.dialogService.open(AddTransaction, {
+      header: 'Add transaction',
+      width: '300px',
+      modal: true,
+      closable: true,
+      data: this.userDetails?.userId
+    });
+    
+    this.ref?.onClose.subscribe((isSuccess: boolean) => {
+      if(isSuccess){
+        this.getTransactions$();
+      }
+    });
   }
 
   // ITEM MENU FUNCTIONALITIES
@@ -159,6 +172,7 @@ export class TransactionView implements OnInit {
       closable: true,
       data: transaction
     });
+
   }
 
   editTransaction(){

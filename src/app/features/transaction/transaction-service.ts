@@ -6,6 +6,10 @@ import { ReturnResponsePayload } from '../../shared/models/return-response-paylo
 import { GetTransactionPayload } from './get-transaction-payload';
 import { TransactionParameteres } from '../../shared/models/search-parameters';
 import { GetPagedTransactionPayload } from './get-paged-transaction-payload';
+import { GetCategoryPayload } from '../../shared/models/categories/get-category-payload';
+import { CategoryPagedPayload } from '../../shared/models/categories/get-category-paged-payload';
+import { AddTransactionPayload } from './add-transaction/add-transaction-payload';
+import { DeleteTransactionPayload } from './delete-transaction-payload';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +30,29 @@ export class TransactionService {
     return this.http.get<ReturnResponsePayload<GetPagedTransactionPayload>>(`${this.url}/get-transactions?${params}`)
     .pipe(
       catchError(err => throwError(() => err))
+    );
+  }
+
+  postTransaction(dto: AddTransactionPayload): Observable<ReturnResponsePayload<string>>{
+    return this.http.post<ReturnResponsePayload<string>>(`${this.url}/transaction`, dto)
+    .pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
+  deleteTransaction(dto: DeleteTransactionPayload): Observable<ReturnResponsePayload<string>>{
+    let params = new HttpParams();
+    
+    // Convert object to params [key-value pair]
+    Object.entries(dto).forEach(([key, value]) => {
+      if (value !== null && value !== undefined) {
+        params = params.set(key, String(value)); //  ✅ensure string
+      }
+    });
+
+    return this.http.delete<ReturnResponsePayload<string>>(`${this.url}/delete-transaction?${params}`)
+    .pipe(
+      catchError(err => throwError(()=> err))
     );
   }
 
