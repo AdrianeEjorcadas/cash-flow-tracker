@@ -1,1 +1,119 @@
-<p>transaction-view works!</p>
+<div class="bg-bg-dark 
+         rounded-md flex flex-col gap-2 px-3 py-4 my-10 mx-4 md:mx-auto max-w-5xl">
+    <!-- FILTERS -->
+     <div class="flex flex-row justify-between">
+        <!-- SEARCH -->
+        <div 
+            class="px-1 flex flex-row items-center rounded-md 
+            bg-white/10 text-sm text-white border border-white/10">
+            <i class="fa-solid fa-magnifying-glass text-xs text-gray-400"></i>
+            <input 
+                pTooltip="Search transaction" tooltipPosition="top"
+                [(ngModel)]="searchParams.searchTerm" (keyup.enter)="search()"
+                type="text" class="px-2 py-1 focus:outline-none tracking-wide" placeholder="search transaction..." >
+        </div>
+        <!-- ACTION BUTTON -->
+         <div class="flex flex-row gap-2">
+            <button 
+                (click)="addTransaction()"
+                pTooltip="Add transaction" tooltipPosition="top"
+                type="button" 
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-green-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-green-500/20 transition-all duration-150"
+                >
+                <i class="fa-solid fa-plus text-xs"></i>
+                <!-- <span  class="text-sm tracking-wide">New</span> -->
+            </button>
+            <button 
+                pTooltip="Refresh" tooltipPosition="top"
+                (click)="refresh()"
+                type="button"
+                class="flex flex-row items-center px-2 py-1 rounded-md gap-1 
+                bg-blue-500/10 text-sm text-white border border-white/10
+                cursor-pointer hover:bg-blue-500/20 transition-all duration-150"
+                >
+                <i class="fa-solid fa-arrow-rotate-right text-xs"></i>
+                <!-- <span  class="text-sm tracking-wide">Refresh</span> -->
+            </button>
+         </div>
+     </div>
+
+    <!-- TABLE -->
+     <div class="overflow-x-auto">
+        <table class="min-w-full  divide-y divide-gray-200">
+            <thead>
+                <tr class="border-y border-white/10 table-row">
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase hidden md:block">item no.</th>
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">transaction</th>
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">amount</th>
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">category</th>
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase">transaction date</th>
+                    <th class="text-white/70 font-normal tracking-wider text-xs py-2 uppercase"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (isLoading()) {
+                    <tr >
+                            <td colspan="6" class="text-sm text-gray-500 py-2 text-center">
+                                <span class="inline-block align-middle animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-gray-500"></span>
+                                <span class="inline-block align-middle ml-2">Loading categories...</span>
+                            </td>
+                    </tr>
+                } @else if (transactions.length > 0) {
+                    @for (item of transactions; track $index) {
+                        <tr 
+                            pTooltip="{{item.transactionName}}" tooltipPosition="left"
+                            class="table-row hover:bg-white/10 cursor-pointer transition-all duration-150">
+                                <td class=" text-white/20 font-normal tracking-wide text-sm py-2 text-center hidden md:table-cell">
+                                   {{ ((paginatorMetadata?.currentPage ?? 1) - 1) * (paginatorMetadata?.pageSize ?? 10) + $index + 1 }}
+                                </td>
+                                <td class="table-cell text-white/70 font-normal tracking-wide text-sm py-2 text-center">{{item.transactionName }}</td>
+                                <td class="table-cell text-white/70 font-normal tracking-wide text-sm py-2 text-center">{{item.amount | currency:'PHP':'symbol':'1.2-2':'en-PH'}}</td>
+                                <td class="table-cell font-normal tracking-wide text-xs py-2 text-center text-green-300" 
+                                    [ngClass]="{
+                                        'text-red-300': item.categoryType.toLowerCase() == 'expense',
+                                        'text-green-300': item.categoryType.toLowerCase() == 'income',
+                                        'text-blue-300': item.categoryType.toLowerCase() == 'savings',
+                                        'text-fuchsia-300': item.categoryType.toLowerCase() == 'investment',
+                                        'text-gray-300': item.categoryType.toLowerCase() == 'other'
+                                    }">
+                                    {{item.categoryName}}
+                                </td>
+                                <td class="table-cell text-white/70 font-normal tracking-wide text-sm py-2 text-center">{{item.transactionDate | date:'mediumDate'}}</td>
+                                <td>
+                                    <p-menu #menu [model]="getMenuItems(item)" [popup]="true" appendTo="body"></p-menu>
+                                    <p-button
+                                        (click)="menu.toggle($event)"
+                                        icon="pi pi-ellipsis-v" 
+                                        styleClass="bg-bg-dark text-white border-0 p-0 w-min"
+                                    >
+                                    </p-button>
+                                </td>
+
+                        </tr>
+                    }
+                } @else {
+                        <tr>
+                            <td colspan="6" class="text-sm text-gray-500 py-2 text-center">
+                                <span>No transactions found</span>
+                            </td>
+                        </tr>
+
+                }
+            </tbody>
+        </table>
+        <div class="h-px w-full bg-white/10"></div>
+        @if (transactions.length > 0) {
+            <div class="mt-5 mb-0">
+                <p-paginator
+                    [first]="((paginatorMetadata?.currentPage ?? 1) - 1) * (paginatorMetadata?.pageSize ?? 10)"
+                    [rows]="paginatorMetadata?.pageSize ?? 10"
+                    [totalRecords]="paginatorMetadata?.totalCount ?? 0"
+                    (onPageChange)="onPageChange($event)"
+                    class="bg-bg-dark text-white/70 text-xs rounded-lg"
+                />
+            </div>
+        }
+     </div>
+</div>

@@ -14,4 +14,5 @@ export interface CategoriesParameters extends SearchParameter{
 }
 
 export interface TransactionParameteres extends SearchParameter{
+    userId: string;
 }
