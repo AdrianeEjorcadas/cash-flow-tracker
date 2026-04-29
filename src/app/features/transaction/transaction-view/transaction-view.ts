@@ -7,7 +7,7 @@ import { AuthService } from '../../../shared/services/auth-service';
 import { TransactionService } from '../transaction-service';
 import { userDetails } from '../../../shared/models/auth/user-details-payload';
 import { finalize } from 'rxjs';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { GetTransactionPayload } from '../get-transaction-payload';
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { Metadata } from '../../../shared/models/metadata';
@@ -18,6 +18,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TransactionDetails } from '../transaction-details/transaction-details';
 import { AddTransaction } from '../add-transaction/add-transaction';
+import { DeleteTransactionPayload } from '../delete-transaction-payload';
 
 @Component({
   selector: 'app-transaction-view',
@@ -32,6 +33,7 @@ export class TransactionView implements OnInit {
   private transactionService = inject(TransactionService);
   private messageService = inject(MessageService);
   private dialogService = inject(DialogService);
+  private confirmationService = inject(ConfirmationService);
 
   // Dialog
   ref: DynamicDialogRef<any> | null = null;
@@ -88,7 +90,7 @@ export class TransactionView implements OnInit {
         label: 'Delete', 
         icon: 'pi pi-fw pi-trash', 
         styleClass: 'text-red-500',
-        command: () => this.deleteTransaction()
+        command: () => this.deleteTransaction(transaction)
       }
     ]
   }
@@ -154,7 +156,7 @@ export class TransactionView implements OnInit {
       closable: true,
       data: this.userDetails?.userId
     });
-    
+
     this.ref?.onClose.subscribe((isSuccess: boolean) => {
       if(isSuccess){
         this.getTransactions$();
@@ -184,12 +186,42 @@ export class TransactionView implements OnInit {
     });
   }
 
-  deleteTransaction(){
-    this.messageService.add({
-      severity: 'info',
-      summary: 'Delete Transaction',
-      detail: 'delete transaction option.',
-      life: 3000
+  deleteTransaction(transaction: GetTransactionPayload){
+    this.confirmationService.confirm({
+      message: `Are you sure you want to delete ${transaction.transactionName}?`,
+      header: 'Confirm delete',
+      icon: 'pi pi-exclamation-triangle',
+      accept: () =>{
+        var dto: DeleteTransactionPayload = {
+          transactionId : transaction.transactionId,
+          userId : transaction.userId
+        };
+        
+        this.transactionService.deleteTransaction(dto).subscribe({
+          next: (res) => {
+            if (res.statusCode === 200){
+              this.getTransactions$();
+              this.messageService.add(
+                {
+                  severity: 'success',
+                  summary: 'Deleted',
+                  detail: `${transaction.transactionName} has been removed`
+                }
+              );
+            } else{
+              this.messageService.add(
+                {
+                  severity: 'error',
+                  summary: 'Operation Error',
+                  detail: `${res.message}`
+                }
+              );
+            }
+          }
+        });
+      }
     });
   }
+
+  
 }
