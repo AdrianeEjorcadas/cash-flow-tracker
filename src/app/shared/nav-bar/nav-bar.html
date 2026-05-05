@@ -109,8 +109,11 @@
                transition-all duration-100 text-xs"
         role="menuitem"
         tabindex="0"
+        [routerLink]="['account-settings']"
+        [routerLinkActive]="['text-white']" 
+        [routerLinkActiveOptions]="{exact: true}"
       >
-        <i class="fa-solid fa-user-gear w-3.5 text-center"></i>
+        <i class="fa-solid fa-user-gear w-3.5 text-center" ></i>
         <span>Account Settings</span>
       </li>
       <li
@@ -195,6 +198,9 @@
                hover:bg-white/10 px-3 py-2.5 rounded-md cursor-pointer
                transition-all duration-100 text-sm"
               (click)="toggleNavbar()"
+              [routerLink]="['account-settings']"
+              [routerLinkActive]="['text-white']" 
+              [routerLinkActiveOptions]="{exact: true}"
       >
         <i class="fa-solid fa-user-gear w-4 text-center text-gray-500"></i>
         <span>Account Settings</span>

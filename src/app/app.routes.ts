@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guard/auth-guard';
 import { loginGuard } from './core/guard/login-guard';
+import { userResolver } from './core/resolver/user.resolver';
 
 export const routes: Routes = [
     {
@@ -64,6 +65,31 @@ export const routes: Routes = [
                 path: 'transactions',
                 title: 'Transactions ~ Cashflow Tracker',
                 loadComponent: () => import('./features/transaction/transaction-view/transaction-view').then(m => m.TransactionView),
+            },
+            {
+                path: 'account-settings',
+                title: 'Account Settings',
+                loadComponent: () => import('./features/auth/account-settings/account-settings').then(m => m.AccountSettings),
+                resolve: {userName: userResolver},
+                children: [
+                    {
+                        path: '',
+                        redirectTo: 'profile-details',
+                        pathMatch: 'full',
+                    },
+                    {
+                        path: 'profile-details',
+                        title: 'Profile Details',
+                        loadComponent: () => import('./features/auth/edit-profile/edit-profile').then(m => m.EditProfile),
+                        resolve: {userName: userResolver}
+                    },
+                    {
+                        path: 'change-password',
+                        title: 'Change Password',
+                        loadComponent: () => import('./features/auth/change-password/change-password').then(m => m.ChangePassword),
+                        resolve: {userName: userResolver}
+                    },
+                ]
             },
         ]
     },
