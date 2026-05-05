@@ -112,6 +112,7 @@
         [routerLink]="['account-settings']"
         [routerLinkActive]="['text-white']" 
         [routerLinkActiveOptions]="{exact: true}"
+        (click)="toggleUserNav()"
       >
         <i class="fa-solid fa-user-gear w-3.5 text-center" ></i>
         <span>Account Settings</span>

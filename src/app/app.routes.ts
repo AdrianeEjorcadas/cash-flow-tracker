@@ -81,13 +81,11 @@ export const routes: Routes = [
                         path: 'profile-details',
                         title: 'Profile Details',
                         loadComponent: () => import('./features/auth/edit-profile/edit-profile').then(m => m.EditProfile),
-                        resolve: {userName: userResolver}
                     },
                     {
                         path: 'change-password',
                         title: 'Change Password',
                         loadComponent: () => import('./features/auth/change-password/change-password').then(m => m.ChangePassword),
-                        resolve: {userName: userResolver}
                     },
                 ]
             },

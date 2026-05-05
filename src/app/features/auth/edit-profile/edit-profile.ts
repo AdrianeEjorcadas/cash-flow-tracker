@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -8,14 +8,23 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './edit-profile.html',
   styleUrl: './edit-profile.css',
 })
-export class EditProfile {
+export class EditProfile implements OnInit{
   userName!: string;
   
   private route = inject(ActivatedRoute)
   private title = inject(Title);
+  private cdr = inject(ChangeDetectorRef);
 
   constructor(){
-    this.userName = this.route.snapshot.data['userName'];
+  }
+
+  ngOnInit(): void {
+    this.setTitlePage();
+  }
+
+  setTitlePage(){
+    this.userName = this.route.parent?.snapshot.data['userName'];
     this.title.setTitle(`Edit Profile ~ ${this.userName}`);
+    // this.cdr.detectChanges();
   }
 }
