@@ -74,14 +74,14 @@ export const routes: Routes = [
                 children: [
                     {
                         path: '',
-                        redirectTo: 'profile-details',
+                        redirectTo: 'change-password',
                         pathMatch: 'full',
                     },
-                    {
-                        path: 'profile-details',
-                        title: 'Profile Details',
-                        loadComponent: () => import('./features/auth/edit-profile/edit-profile').then(m => m.EditProfile),
-                    },
+                    // {
+                    //     path: 'profile-details',
+                    //     title: 'Profile Details',
+                    //     loadComponent: () => import('./features/auth/edit-profile/edit-profile').then(m => m.EditProfile),
+                    // },
                     {
                         path: 'change-password',
                         title: 'Change Password',
