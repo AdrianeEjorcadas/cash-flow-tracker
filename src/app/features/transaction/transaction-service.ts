@@ -65,4 +65,12 @@ export class TransactionService {
   }
 
 
+  //Use in dashboard page
+  getRecentTransactions$(userId: string): Observable<ReturnResponsePayload<GetTransactionPayload[]>>{
+    return this.http.get<ReturnResponsePayload<GetTransactionPayload[]>>(`${this.url}/transactions?userId=${userId}`)
+    .pipe(
+      catchError(err => throwError(() => err))
+    );
+  }
+
 }

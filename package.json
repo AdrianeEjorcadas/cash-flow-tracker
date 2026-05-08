@@ -22,6 +22,7 @@
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@primeng/themes": "^21.0.4",
     "@tailwindcss/postcss": "^4.2.2",
+    "chart.js": "^4.5.1",
     "ngx-toastr": "^20.0.5",
     "postcss": "^8.5.8",
     "primeicons": "^7.0.0",
