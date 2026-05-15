@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '../../../shared/services/auth-service';
 import { userDetails } from '../../../shared/models/auth/user-details-payload';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
@@ -10,6 +10,7 @@ import { MessageService } from 'primeng/api';
 import { TransactionService } from '../../transaction/transaction-service';
 import { GetTransactionPayload } from '../../transaction/get-transaction-payload';
 import { Router, RouterLink } from '@angular/router';
+import { categoryColors } from './categoryColors';
 
 @Component({
   selector: 'app-dashboard-view',
@@ -23,6 +24,11 @@ export class DashboardView implements OnInit {
   private dashboardService = inject(DashboardService);
   private transactionService = inject(TransactionService);
   private messageService = inject(MessageService);
+  
+  // for monthly overview chart
+  private cd = inject(ChangeDetectorRef);
+  monthlyOverviewChartData: any;
+  monthlyOverviewChartoptions: any;
 
   public userDetails : userDetails | undefined;
 
@@ -76,6 +82,7 @@ export class DashboardView implements OnInit {
       next: (res) => {
         this.cardsPayload = res.data;
         console.log(`cards ${JSON.stringify(this.cardsPayload)}`);
+        this.initMonthlyOverviewChart();
         this.messageService.add({
             severity: 'success',
             summary: 'Success',
@@ -108,4 +115,37 @@ export class DashboardView implements OnInit {
     });
   }
 
+
+  // DOUGHNUT CHART for monthly breakddown/overview
+  initMonthlyOverviewChart(){
+    const documentStyle = getComputedStyle(document.documentElement);
+    const textColor = documentStyle.getPropertyValue('--p-violet-500');
+
+    this.monthlyOverviewChartData = {
+      labels: this.cardsPayload.map(c => c.categoryType),
+      datasets: [
+        {
+          data: this.cardsPayload.map(c => c.amount),
+          backgroundColor: this.cardsPayload.map(c => categoryColors[c.categoryType.toLowerCase()] || categoryColors['other'])
+        }
+      ]
+    };
+
+    this.monthlyOverviewChartoptions = {
+      cutout: '60%',
+      plugins: {
+        legend: {
+          position: 'right',   // top, bottom, left, right
+          align: 'center',     // start, center, end
+          labels: {
+            color: textColor,
+            boxWidth: 12,      // smaller color box
+            padding: 10        // spacing around labels
+          }
+        }
+      }
+    };
+
+    this.cd.markForCheck();
+  }
 }

@@ -13,13 +13,13 @@
       <div class="card flex flex-col w-full h-auto border gap-2 p-3 md:p-0 border-bg-dark/40 md:border-0 rounded-xl">
         <!-- TOTAL INCOME -->
          <div class="flex flex-col md:hidden">
-            <p class="uppercase text-pink-400/40 text-sm">
+            <p class="uppercase text-pink-200 text-sm">
                 total income
             </p>
             <p class="text-blue-300 text-2xl tracking-wide">
                 {{getAmount('Income') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
             </p>
-            <span class="text-pink-400/40 text-xs tracking-widest">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
+            <span class="text-pink-200 text-xs tracking-widest">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
          </div>
          
          <!-- CARD LOW AREA -->
@@ -99,7 +99,6 @@
 
          <!-- Line -->
         <div class="h-px w-full bg-white/10"></div>
-
       </div>
 
       <!-- MONTHLY OVERVIEW -->
@@ -107,7 +106,7 @@
         <!-- CHART LABEL -->
          <div class="flex flex-col">
             <h2 class="text-white text-xs tracking-wider">
-                Monthly overview
+                Fund breakdown
             </h2>
             <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
          </div>
@@ -115,6 +114,12 @@
          <!-- Line -->
         <div class="h-px w-full bg-white/10"></div>
 
+         <div class="card flex justify-center">
+            <p-chart type="doughnut" 
+                [data]="monthlyOverviewChartData" 
+                [options]="monthlyOverviewChartoptions" 
+                class="w-fit" />
+        </div>
       </div>
 
       
@@ -165,12 +170,12 @@
                     <!-- TRANSACTION NAME -->
                     <div class="flex flex-col">
                         <p class="tracking-wide text-xs">{{item.transactionName}} </p>
-                        <span class="text-xs w-fit px-1 py-0.5 rounded" [ngClass]="{
-                            'bg-red-300/20 text-red-100': item.categoryType.toLowerCase() == 'expense',
-                            'bg-green-300/20 text-green-100': item.categoryType.toLowerCase() == 'income',
-                            'bg-blue-300/20 text-blue-100': item.categoryType.toLowerCase() == 'savings',
-                            'bg-fuchsia-300/20 text-fuchsia-100': item.categoryType.toLowerCase() == 'investment',
-                            'bg-gray-300/20 text-gray-100': item.categoryType.toLowerCase() == 'other'
+                        <span class="text-xs w-fit px-1 py-0.5 rounded border" [ngClass]="{
+                            'bg-red-300/20 text-red-100 border-red-200': item.categoryType.toLowerCase() == 'expense',
+                            'bg-green-300/20 text-green-100 border-green-200': item.categoryType.toLowerCase() == 'income',
+                            'bg-blue-300/20 text-blue-100 border-blue-200': item.categoryType.toLowerCase() == 'savings',
+                            'bg-fuchsia-300/20 text-fuchsia-100 border-fuchsia-200': item.categoryType.toLowerCase() == 'investment',
+                            'bg-gray-300/20 text-gray-100 border-gray-200': item.categoryType.toLowerCase() == 'other'
                                 }">
                                 {{item.categoryType}}
                             </span>
@@ -193,7 +198,6 @@
                         <p class="text-xs text-gray-400 tracking-wide">{{item.transactionDate | date:'MMM dd'}}</p>
                     </div>
                 </li>
-                
             }
          </ul>
 
