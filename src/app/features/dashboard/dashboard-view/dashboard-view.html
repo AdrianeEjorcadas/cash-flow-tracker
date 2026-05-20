@@ -1,1 +1,213 @@
-<p>dashboard-view works!</p>
+<div class="flex flex-col gap-3 my-10 mx-4 md:mx-auto max-w-5xl">
+    <!-- INTRODUCTION HEADER -->
+     <div>
+        <h2 class="capitalize text-white/60 tracking-wider">
+            {{getGreeting()}}
+        </h2>
+        <p class="text-2xl text-white tracking-widest ">
+            {{(userDetails?.userName || '').split(' ')[0]}}
+        </p>
+     </div>
+
+     <!-- DASHBOARD CARDS -->
+      <div class="card flex flex-col w-full h-auto border gap-2 p-3 md:p-0 border-bg-dark/40 md:border-0 rounded-xl">
+        <!-- TOTAL INCOME -->
+         <div class="flex flex-col md:hidden">
+            <p class="uppercase text-pink-200 text-sm">
+                total income
+            </p>
+            <p class="text-blue-300 text-2xl tracking-wide">
+                {{getAmount('Income') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+            </p>
+            <span class="text-pink-200 text-xs tracking-widest">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
+         </div>
+         
+         <!-- CARD LOW AREA -->
+         <div class="flex gap-8 md:gap-0 md:justify-between">
+            <!-- TOTAL INCOME -->
+            <div class="w-40 md:flex md:flex-col hidden border border-sky-300/50 rounded-lg p-5">
+                <span class="text-lg bg-sky-300/20 rounded w-fit hidden md:block">💰</span>
+                <p class="uppercase text-white/40 text-xs md:text-lg lg:text-xl">
+                     income
+                </p>
+                <p class="text-sky-300 text-xs tracking-wide">
+                    {{getAmount('Income') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+                </p>
+            </div>
+         
+            <!-- EXPENSE -->
+            <div class="w-40 flex flex-col border border-red-300/20 rounded-lg p-2 
+                md:p-5  md:border-red-300/50">
+                <span class="text-lg bg-red-300/20 rounded w-fit hidden md:block">💸</span>
+                <p class="uppercase text-white/40 text-xs md:text-lg lg:text-xl">
+                    expenses
+                </p>
+                <p class="text-red-300 text-xs tracking-wide">
+                    {{getAmount('Expense') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+                </p>
+            </div>
+
+            <!-- SAVINGS -->
+            <div class="w-40 flex flex-col border border-blue-300/20 rounded-lg p-2 
+                md:p-5  md:border-blue-300/50">
+                <span class="text-lg bg-blue-300/20 rounded w-fit hidden md:block">🏦</span>
+                <p class="uppercase text-white/40 text-xs md:text-lg lg:text-xl">
+                    SAVINGS
+                </p>
+                <p class="text-blue-300 text-xs tracking-wide">
+                    {{getAmount('Savings') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+                </p>
+            </div>
+
+            <!-- INVESTMENT -->
+            <div class="w-40 flex flex-col border border-fuchsia-300/20 rounded-lg p-2 
+                md:p-5  md:border-fuchsia-300/50">
+                <span class="text-lg bg-fuchsia-300/20 rounded w-fit hidden md:block">📈</span>
+                <p class="uppercase text-white/40 text-xs md:text-lg lg:text-xl">
+                    INVESTMENT
+                </p>
+                <p class="text-fuchsia-300 text-xs tracking-wide">
+                    {{getAmount('Investment') | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+                </p>
+            </div>
+
+
+            <!-- BALANCE -->
+            <div class="w-40 flex flex-col border border-gray-300/20 rounded-lg p-2 
+                md:p-5  md:border-gray-300/50">
+                <span class="text-lg bg-gray-300/20 rounded w-fit hidden md:block">👛</span>
+                <p class="uppercase text-white/40 text-xs md:text-lg lg:text-xl">
+                    BALANCE
+                </p>
+                <p class="text-gray-300 text-xs tracking-wide">
+                    {{getAmount('Income') - (getAmount('Expense') + getAmount('Savings') + getAmount('investment')) | currency:'PHP':'symbol':'1.2-2':'en-PH'}}
+                </p>
+            </div>
+         </div>
+      </div>
+
+      
+      <!-- MONTHLY OVERVIEW --> 
+      <div class="card flex flex-col gap-1 w-full h-auto border border-bg-button rounded-xl p-2 bg-bg-button/60">
+        <!-- CHART LABEL -->
+         <div class="flex flex-col">
+            <h2 class="text-white text-xs tracking-wider">
+                Monthly Breakdown
+            </h2>
+            <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'yyyy' }}</span>
+         </div>
+
+         <!-- Line -->
+        <div class="h-px w-full bg-white/10"></div>
+
+        <div class="flex flex-col items-center">
+            <p-chart 
+                type="bar" 
+                [data]="monthlyBreakdownChartData" 
+                [options]="monthlyBreakdownChartoptions" 
+                class="w-120" />
+        </div>
+      </div>
+
+      <!--  FUND BREAKDOWN--> 
+      <div class="card flex flex-col gap-1 w-full h-auto border border-bg-button rounded-xl p-2 bg-bg-button/60">
+        <!-- CHART LABEL -->
+         <div class="flex flex-col">
+            <h2 class="text-white text-xs tracking-wider">
+                Fund breakdown
+            </h2>
+            <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
+         </div>
+
+         <!-- Line -->
+        <div class="h-px w-full bg-white/10"></div>
+
+         <div class="card flex justify-center">
+            <p-chart type="doughnut" 
+                [data]="monthlyOverviewChartData" 
+                [options]="monthlyOverviewChartoptions" 
+                class="w-fit" />
+        </div>
+      </div>
+
+      
+      <!-- RECENT TRANSACTION -->
+      <div class="card flex flex-col gap-1 w-full h-auto border border-bg-button rounded-xl p-2 bg-bg-button/60">
+        <!-- TRANSACTION LABEL -->
+         <div class="flex justify-between">
+            <div class="flex flex-col">
+                <h2 class="text-white text-xs tracking-wider">
+                    Recent transactions
+                </h2>
+                <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
+            </div>
+            <div class="flex justify-center items-center cursor-pointer"> 
+                <a [routerLink]="['/home/transactions']" class="text-violet-300 tracking-wider">
+                    All <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+         </div>
+         <!-- Line -->
+        <div class="h-px w-full bg-white/10"></div>
+        
+         <ul class="py-2 mx-2 md:mx-5">
+            @for (item of recentTransactions; track $index) {
+                <li class="text-white grid grid-cols-[35px_1fr_200px] gap-4 py-2">
+                    <!-- ICON -->
+                    <span class="rounded-full flex justify-center items-center" [ngClass]="{
+                                        'bg-red-300/20': item.categoryType.toLowerCase() == 'expense',
+                                        'bg-green-300/20': item.categoryType.toLowerCase() == 'income',
+                                        'bg-blue-300/20': item.categoryType.toLowerCase() == 'savings',
+                                        'bg-fuchsia-300/20': item.categoryType.toLowerCase() == 'investment',
+                                        'bg-gray-300/20': item.categoryType.toLowerCase() == 'other'
+                                    }">
+                        @if (item.categoryType.toLowerCase() === 'expense') {
+                            💸
+                        } 
+                        @else if (item.categoryType.toLowerCase() === 'savings') {
+                            🏦
+                        }
+                        @else if (item.categoryType.toLowerCase() === 'investment') {
+                            📈
+                        }
+                        @else if (item.categoryType.toLowerCase() === 'income') {
+                            💰 
+                        }
+                    </span>
+
+                    <!-- TRANSACTION NAME -->
+                    <div class="flex flex-col">
+                        <p class="tracking-wide text-xs">{{item.transactionName}} </p>
+                        <span class="text-xs w-fit px-1 py-0.5 rounded border" [ngClass]="{
+                            'bg-red-300/20 text-red-100 border-red-200': item.categoryType.toLowerCase() == 'expense',
+                            'bg-green-300/20 text-green-100 border-green-200': item.categoryType.toLowerCase() == 'income',
+                            'bg-blue-300/20 text-blue-100 border-blue-200': item.categoryType.toLowerCase() == 'savings',
+                            'bg-fuchsia-300/20 text-fuchsia-100 border-fuchsia-200': item.categoryType.toLowerCase() == 'investment',
+                            'bg-gray-300/20 text-gray-100 border-gray-200': item.categoryType.toLowerCase() == 'other'
+                                }">
+                                {{item.categoryType}}
+                            </span>
+                    </div>
+
+                    <!-- AMOUNT AND DATE-->
+                    <div class="flex flex-col justify-end items-end">
+                        <p [ngClass]="{
+                            ' text-red-200': item.categoryType.toLowerCase() == 'expense',
+                            ' text-green-200': item.categoryType.toLowerCase() == 'income',
+                            ' text-blue-200': item.categoryType.toLowerCase() == 'savings',
+                            ' text-fuchsia-200': item.categoryType.toLowerCase() == 'investment',
+                            ' text-gray-200': item.categoryType.toLowerCase() == 'other'
+                                }"> 
+                           <span>
+                            {{ item.categoryType.toLowerCase() === 'expense' ? '-' : '+' }}
+                        </span>
+                        {{item.amount | currency:'PHP':'symbol':'1.2-2':'en-PH'}} 
+                        </p>
+                        <p class="text-xs text-gray-400 tracking-wide">{{item.transactionDate | date:'MMM dd'}}</p>
+                    </div>
+                </li>
+            }
+         </ul>
+
+      </div>
+</div>
