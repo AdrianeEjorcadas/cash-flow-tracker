@@ -87,21 +87,29 @@
       </div>
 
       
-      <!-- FUND BREAKDOWN -->
+      <!-- MONTHLY OVERVIEW --> 
       <div class="card flex flex-col gap-1 w-full h-auto border border-bg-button rounded-xl p-2 bg-bg-button/60">
         <!-- CHART LABEL -->
          <div class="flex flex-col">
             <h2 class="text-white text-xs tracking-wider">
-                Fund breakdown
+                Monthly Breakdown
             </h2>
-            <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'MMMM yyyy' }}</span>
+            <span class="text-white/40 text-xs">{{dashboardParameter.startDate | date:'yyyy' }}</span>
          </div>
 
          <!-- Line -->
         <div class="h-px w-full bg-white/10"></div>
+
+        <div class="flex flex-col items-center">
+            <p-chart 
+                type="bar" 
+                [data]="monthlyBreakdownChartData" 
+                [options]="monthlyBreakdownChartoptions" 
+                class="w-120" />
+        </div>
       </div>
 
-      <!-- MONTHLY OVERVIEW -->
+      <!--  FUND BREAKDOWN--> 
       <div class="card flex flex-col gap-1 w-full h-auto border border-bg-button rounded-xl p-2 bg-bg-button/60">
         <!-- CHART LABEL -->
          <div class="flex flex-col">

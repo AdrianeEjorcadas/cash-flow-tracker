@@ -11,6 +11,7 @@ import { TransactionService } from '../../transaction/transaction-service';
 import { GetTransactionPayload } from '../../transaction/get-transaction-payload';
 import { Router, RouterLink } from '@angular/router';
 import { categoryColors } from './categoryColors';
+import { MonthlyBreakdownPayload } from '../monthly-breakdown-payload';
 
 @Component({
   selector: 'app-dashboard-view',
@@ -27,8 +28,14 @@ export class DashboardView implements OnInit {
   
   // for monthly overview chart
   private cd = inject(ChangeDetectorRef);
+
+  //doughnut chart
   monthlyOverviewChartData: any;
   monthlyOverviewChartoptions: any;
+  //bar chart
+  monthlyBreakdownChartData: any;
+  monthlyBreakdownChartoptions: any;
+
 
   public userDetails : userDetails | undefined;
 
@@ -39,6 +46,7 @@ export class DashboardView implements OnInit {
   }
 
   public cardsPayload : DashboardInitialDataPayload[] = [];
+  public monthlyBreakdownData: MonthlyBreakdownPayload[] = [];
   public recentTransactions: GetTransactionPayload[] = [];
 
   ngOnInit(): void {
@@ -46,6 +54,7 @@ export class DashboardView implements OnInit {
     this.getCurrentMonth();
     this.loadInitialDashboardData$();
     this.loadRecentTransactions$();
+    this.loadMonthlyBreakdown$();
   }
 
   getUserDetails(){
@@ -81,7 +90,7 @@ export class DashboardView implements OnInit {
     this.dashboardService.initialData$(this.dashboardParameter).subscribe({
       next: (res) => {
         this.cardsPayload = res.data;
-        console.log(`cards ${JSON.stringify(this.cardsPayload)}`);
+        // console.log(`cards ${JSON.stringify(this.cardsPayload)}`);
         this.initMonthlyOverviewChart();
         this.messageService.add({
             severity: 'success',
@@ -110,7 +119,15 @@ export class DashboardView implements OnInit {
     this.transactionService.getRecentTransactions$(userId).subscribe({
       next: (res) => {
         this.recentTransactions = res.data;
-        console.log(this.recentTransactions);
+        // console.log(this.recentTransactions);
+      },
+      error: (err) => {
+        this.messageService.add({
+            severity: 'info',
+            summary: 'No Transaction',
+            detail: 'No registered transaction.',
+            life: 3000
+        });
       }
     });
   }
@@ -140,7 +157,7 @@ export class DashboardView implements OnInit {
           labels: {
             color: textColor,
             boxWidth: 12,      // smaller color box
-            padding: 10        // spacing around labels
+            padding: 10,        // spacing around labels
           }
         }
       }
@@ -148,4 +165,76 @@ export class DashboardView implements OnInit {
 
     this.cd.markForCheck();
   }
+
+
+  //LOAD MONTHLY BREAKDOWN
+  loadMonthlyBreakdown$(){
+    this.dashboardService.monthlyBreakdown$(this.dashboardParameter.userId).subscribe({
+      next: (res) => {
+        // console.log(res.data);
+        this.monthlyBreakdownData = res.data;
+        this.initMonthlyBreakdownChart();
+      },
+      error: (err) => {
+        this.messageService.add({
+            severity: 'info',
+            summary: 'No Transaction',
+            detail: 'No registered transaction.',
+            life: 3000
+        });
+      }
+    });
+  }
+
+  initMonthlyBreakdownChart(){
+    const documentStyle = getComputedStyle(document.documentElement);
+    const textColor = documentStyle.getPropertyValue('--p-violet-500');
+    const secondaryColor = documentStyle.getPropertyValue('--p-gray-500');
+    const tertiaryColor = documentStyle.getPropertyValue('--p-sky-500');
+
+    this.monthlyBreakdownChartData = {
+      labels: this.monthlyBreakdownData.map(p =>
+        new Date(p.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+      ),
+      datasets: this.buildDatasets(this.monthlyBreakdownData)
+    };
+
+    this.monthlyBreakdownChartoptions = {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: {
+            color: textColor
+          }
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: secondaryColor }
+        },
+        y: {
+          ticks: {
+            color: tertiaryColor,
+          }
+        }
+      }
+    };
+  }
+
+  buildDatasets(payload: MonthlyBreakdownPayload[]): any[] {
+  // Collect all unique category names across months
+    const categories = [...new Set(payload.flatMap(p => p.categories.map(c => c.category)))];
+
+    return categories.map(cat => ({
+      label: cat,
+      textColor: categoryColors[cat.toLowerCase()] || '#999',
+      backgroundColor: categoryColors[cat.toLowerCase()] || '#999',
+      data: payload.map(p => {
+        const found = p.categories.find(c => c.category === cat);
+        return found ? found.amount : 0;
+      })
+    }));
+  }
+
 }
