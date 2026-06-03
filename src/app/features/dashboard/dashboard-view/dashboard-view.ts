@@ -122,12 +122,12 @@ export class DashboardView implements OnInit {
         // console.log(this.recentTransactions);
       },
       error: (err) => {
-        this.messageService.add({
-            severity: 'info',
-            summary: 'No Transaction',
-            detail: 'No registered transaction.',
-            life: 3000
-        });
+        // this.messageService.add({
+        //     severity: 'info',
+        //     summary: 'No Transaction',
+        //     detail: 'No registered transaction.',
+        //     life: 3000
+        // });
       }
     });
   }
@@ -176,12 +176,12 @@ export class DashboardView implements OnInit {
         this.initMonthlyBreakdownChart();
       },
       error: (err) => {
-        this.messageService.add({
-            severity: 'info',
-            summary: 'No Transaction',
-            detail: 'No registered transaction.',
-            life: 3000
-        });
+        // this.messageService.add({
+        //     severity: 'info',
+        //     summary: 'No Transaction',
+        //     detail: 'No registered transaction.',
+        //     life: 3000
+        // });
       }
     });
   }
