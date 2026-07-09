@@ -97,6 +97,14 @@ export class Login implements OnInit {
     this.router.navigate(['/forgot-password']);
   }
 
+  googleSignIn(){
+    this.messageService.add({
+      severity: 'info',
+      summary: 'Cashflow Tracker',
+      detail: 'This feature is currently under development',
+      life: 3000
+    });
+  }
   
 
    isInvalid(controlName: string) {
